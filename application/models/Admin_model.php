@@ -14242,7 +14242,7 @@ public function getfetchsalestrackingReportdata($params){
             if($this->session->userdata('roleText')=='Superadmin'){
                 $data[$counter]['action'] .= "<a href='".ADMIN_PATH."viewsalestrackingreport/".$value['sales_tracking_report']."' style='cursor: pointer;' target='_blank'><i style='font-size: x-large;cursor: pointer;' class='fa fa-file-text-o' aria-hidden='true'></i></a>  &nbsp";
                 $data[$counter]['action'] .= "<a href='".ADMIN_PATH."editsalestrackingreport/".$value['sales_tracking_report']."' style='cursor: pointer;' target='_blank'><i style='font-size: x-large;cursor: pointer;' class='fa fa-pencil-square-o' aria-hidden='true'></i></a>  &nbsp";
-                $data[$counter]['action'] .= "<a href='".ADMIN_PATH."addsalestrackingattachment/".$value['sales_tracking_report']."' style='cursor: pointer;' target='_blank'><i style='font-size: x-large;cursor: pointer;' class='fa fa-pencil-square-o' aria-hidden='true'></i></a>  &nbsp";
+                $data[$counter]['action'] .= "<a href='".ADMIN_PATH."addsalestrackingattachment/".$value['sales_tracking_report']."' style='cursor: pointer;' target='_blank'><i style='font-size: x-large;cursor: pointer;' class='fa fa-plus-circle' aria-hidden='true'></i></a>  &nbsp";
                 $data[$counter]['action'] .= "<i style='font-size: x-large;cursor: pointer;' data-id='".$value['sales_tracking_report']."' class='fa fa-trash-o deletesalestracking' aria-hidden='true'></i>"; 
             }else{
                 if($this->session->userdata('roleText')=='Sales'){
@@ -30717,7 +30717,7 @@ public function getSalesTrackingReportDetails($report_id)
 public function getSalesTrackingAttachments($report_id)
 {
     return $this->db
-        ->where('sales_tracking_report_id', $report_id)
+        ->where('sales_tracking_report_id', (int)$report_id)
         ->where('status', 1)
         ->order_by('id', 'DESC')
         ->get('tbl_salestracking_attachement')

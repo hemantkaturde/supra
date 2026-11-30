@@ -190,7 +190,7 @@
         </div>
 
 
-        <a href="<?php echo ADMIN_PATH; ?>salestracking"
+        <a href="<?php echo ADMIN_PATH; ?>salestrackingreport"
            class="btn btn-default">
 
             <i class="fa fa-arrow-left"></i> Back
