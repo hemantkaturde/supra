@@ -36364,8 +36364,175 @@ public function saveJobNumberWiseInsertDetails()
 }
 
 
+public function addsalestrackingattachment($report_id)
+{
+    $report_id = (int)$report_id;
+
+    if ($report_id <= 0) {
+        show_404();
+        return;
+    }
+
+    $data['report_id'] = $report_id;
+
+    // Main Sales Tracking Details
+    $data['salesTrackingData'] =
+        $this->admin_model->getSalesTrackingReportDetails($report_id);
+
+    if (empty($data['salesTrackingData'])) {
+        show_404();
+        return;
+    }
+
+//     $data['salesTrackingData'] =
+//     $this->admin_model->getSalesTrackingReportDetails($report_id);
+
+// if (empty($data['salesTrackingData'])) {
+//     show_404();
+//     return;
+// }
+
+$data['invoiceNumber'] = $data['salesTrackingData']['invoice_number'];
+
+    // Attachment Listing
+    $data['attachments'] =
+        $this->admin_model->getSalesTrackingAttachments($report_id);
+
+    $this->global['pageTitle'] = 'Sales Tracking Attachments';
+
+    $this->loadViews(
+        "masters/salesTrackingAttachment",
+        $this->global,
+        $data,
+        NULL
+    );
+}
 
 
+public function saveSalesTrackingAttachment()
+{
+    $report_id = (int)$this->input->post('sales_tracking_report_id');
+
+    $report = $this->admin_model->getSalesTrackingReportDetails($report_id);
+
+    if (empty($report)) {
+        echo json_encode(array(
+            'status' => false,
+            'message' => 'Invalid Sales Tracking Report.'
+        ));
+        return;
+    }
+
+    if (empty($_FILES['attachment']['name'])) {
+        echo json_encode(array(
+            'status' => false,
+            'message' => 'Please select an attachment.'
+        ));
+        return;
+    }
+
+    $uploadPath = FCPATH . 'uploads/salestracking/';
+
+    if (!is_dir($uploadPath)) {
+        mkdir($uploadPath, 0755, true);
+    }
+
+    $config['upload_path']   = $uploadPath;
+    $config['allowed_types'] = 'jpg|jpeg|png|pdf|doc|docx|xls|xlsx';
+    $config['max_size']      = 10240;
+    $config['encrypt_name']  = TRUE;
+
+    $this->load->library('upload', $config);
+
+    if (!$this->upload->do_upload('attachment')) {
+        echo json_encode(array(
+            'status' => false,
+            'message' => strip_tags($this->upload->display_errors())
+        ));
+        return;
+    }
+
+    $fileData = $this->upload->data();
+
+    $insertData = array(
+        'sales_tracking_report_id' => $report_id,
+        'attachment_name' => $fileData['orig_name'],
+        'attachment_path' => 'uploads/salestracking/' . $fileData['file_name'],
+        'status' => 1,
+        'createdBy' => $this->session->userdata('userId')
+    );
+
+    $insert_id = $this->admin_model->saveSalesTrackingAttachment($insertData);
+
+    if ($insert_id) {
+
+        echo json_encode(array(
+            'status' => true,
+            'message' => 'Attachment uploaded successfully.',
+            'data' => array(
+                'id' => $insert_id,
+                'attachment_name' => $fileData['orig_name'],
+                'attachment_path' => base_url('uploads/salestracking/' . $fileData['file_name']),
+                'createdDtm' => date('d-m-Y H:i')
+            )
+        ));
+
+    } else {
+
+        @unlink($fileData['full_path']);
+
+        echo json_encode(array(
+            'status' => false,
+            'message' => 'Attachment could not be saved.'
+        ));
+    }
+}
+
+
+public function deleteSalesTrackingAttachment()
+{
+    $id = (int)$this->input->post('id');
+    $report_id = (int)$this->input->post('report_id');
+
+    $attachment = $this->admin_model->getSalesTrackingAttachment(
+        $id,
+        $report_id
+    );
+
+    if (empty($attachment)) {
+        echo json_encode(array(
+            'status' => false,
+            'message' => 'Attachment not found.'
+        ));
+        return;
+    }
+
+    $result = $this->admin_model->removeSalesTrackingAttachmentRecord(
+        $id,
+        $report_id
+    );
+
+    if ($result) {
+
+        $filePath = FCPATH . $attachment['attachment_path'];
+
+        if (is_file($filePath)) {
+            unlink($filePath);
+        }
+
+        echo json_encode(array(
+            'status' => true,
+            'message' => 'Attachment deleted successfully.'
+        ));
+
+    } else {
+
+        echo json_encode(array(
+            'status' => false,
+            'message' => 'Unable to delete attachment.'
+        ));
+    }
+}
 
     
 

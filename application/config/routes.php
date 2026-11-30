@@ -793,6 +793,10 @@ $route['getVendorPO'] = 'Admin/getVendorPO';
 $route['getVendorPart'] = 'Admin/getVendorPart';
 
 
+$route['addsalestrackingattachment/(:num)'] = 'Admin/addsalestrackingattachment/$1';
+$route['saveSalesTrackingAttachment'] = 'Admin/saveSalesTrackingAttachment';
+$route['deleteSalesTrackingAttachment'] = 'Admin/deleteSalesTrackingAttachment';
+
 
 
 

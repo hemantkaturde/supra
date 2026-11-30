@@ -14242,6 +14242,7 @@ public function getfetchsalestrackingReportdata($params){
             if($this->session->userdata('roleText')=='Superadmin'){
                 $data[$counter]['action'] .= "<a href='".ADMIN_PATH."viewsalestrackingreport/".$value['sales_tracking_report']."' style='cursor: pointer;' target='_blank'><i style='font-size: x-large;cursor: pointer;' class='fa fa-file-text-o' aria-hidden='true'></i></a>  &nbsp";
                 $data[$counter]['action'] .= "<a href='".ADMIN_PATH."editsalestrackingreport/".$value['sales_tracking_report']."' style='cursor: pointer;' target='_blank'><i style='font-size: x-large;cursor: pointer;' class='fa fa-pencil-square-o' aria-hidden='true'></i></a>  &nbsp";
+                $data[$counter]['action'] .= "<a href='".ADMIN_PATH."addsalestrackingattachment/".$value['sales_tracking_report']."' style='cursor: pointer;' target='_blank'><i style='font-size: x-large;cursor: pointer;' class='fa fa-pencil-square-o' aria-hidden='true'></i></a>  &nbsp";
                 $data[$counter]['action'] .= "<i style='font-size: x-large;cursor: pointer;' data-id='".$value['sales_tracking_report']."' class='fa fa-trash-o deletesalestracking' aria-hidden='true'></i>"; 
             }else{
                 if($this->session->userdata('roleText')=='Sales'){
@@ -30702,6 +30703,57 @@ public function saveJobNumberWiseInsertDetails($cnc_id, $rows, $issued_by)
 }
 
 
+// Get Main Sales Tracking Report Details
+public function getSalesTrackingReportDetails($report_id)
+{
+    return $this->db
+        ->where('id', $report_id)
+        ->get('tbl_sales_tracking_report')
+        ->row_array();
+}
+
+
+// Get Attachment Listing
+public function getSalesTrackingAttachments($report_id)
+{
+    return $this->db
+        ->where('sales_tracking_report_id', $report_id)
+        ->where('status', 1)
+        ->order_by('id', 'DESC')
+        ->get('tbl_salestracking_attachement')
+        ->result_array();
+}
+
+
+// Insert Attachment
+public function saveSalesTrackingAttachment($data)
+{
+    $this->db->insert('tbl_salestracking_attachement', $data);
+
+    return $this->db->insert_id();
+}
+
+
+// Get Single Attachment
+public function getSalesTrackingAttachment($id, $report_id)
+{
+    return $this->db
+        ->where('id', $id)
+        ->where('sales_tracking_report_id', $report_id)
+        ->where('status', 1)
+        ->get('tbl_salestracking_attachement')
+        ->row_array();
+}
+
+
+// Delete Attachment
+public function removeSalesTrackingAttachmentRecord($id, $report_id)
+{
+    $this->db->where('id', $id);
+    $this->db->where('sales_tracking_report_id', $report_id);
+
+    return $this->db->delete('tbl_salestracking_attachement');
+}
 
 
 }

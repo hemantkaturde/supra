@@ -36680,3 +36680,198 @@ $('#saveInsertDetails').click(function(e) {
 </script>
 
 <?php } ?>
+
+
+
+
+<?php if($pageTitle == 'Sales Tracking Attachments') { ?>
+
+<script type="text/javascript">
+
+$(document).ready(function () {
+
+    var reportId = '<?php echo (int)$report_id; ?>';
+
+    // HTML Escape
+    function escapeHtml(value) {
+        return $('<div>').text(value || '').html();
+    }
+
+
+    // UPDATE SERIAL NUMBERS
+    function updateSerialNumbers() {
+
+        $('#attachmentTable tbody tr').not('.noAttachment').each(function(index) {
+            $(this).find('.sr-number').text(index + 1);
+        });
+    }
+
+
+    // AJAX UPLOAD
+    $('#saveAttachment').click(function () {
+
+        var form = $('#salesTrackingAttachmentForm')[0];
+
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        var formData = new FormData(form);
+
+        $('#saveAttachment').prop('disabled', true);
+
+        $.ajax({
+
+            url: '<?php echo ADMIN_PATH; ?>saveSalesTrackingAttachment',
+            type: 'POST',
+            data: formData,
+            dataType: 'json',
+            contentType: false,
+            processData: false,
+
+            success: function(response) {
+
+                if (response.status == true) {
+
+                    var data = response.data;
+
+                    $('.noAttachment').remove();
+
+                    var srNo = $('#attachmentTable tbody tr').length + 1;
+
+                    var row = `
+                        <tr id="attachmentRow${data.id}">
+                            <td class="sr-number">${srNo}</td>
+
+                            <td>
+                                <a href="${escapeHtml(data.attachment_path)}" target="_blank">
+                                    <i class="fa fa-paperclip"></i>
+                                    ${escapeHtml(data.attachment_name)}
+                                </a>
+                            </td>
+
+                            <td>${escapeHtml(data.createdDtm)}</td>
+
+                            <td>
+                                <button type="button"
+                                        class="btn btn-danger btn-xs deleteAttachment"
+                                        data-id="${data.id}">
+                                    <i class="fa fa-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+
+                    $('#attachmentTable tbody').prepend(row);
+
+                    updateSerialNumbers();
+
+                    $('#salesTrackingAttachmentForm')[0].reset();
+
+                    swal(
+                        'Success!',
+                        response.message,
+                        'success'
+                    );
+
+                } else {
+
+                    swal('Error!', response.message, 'error');
+
+                }
+            },
+
+            error: function(xhr) {
+                console.log(xhr.responseText);
+                swal('Error!', 'Something went wrong during upload.', 'error');
+            },
+
+            complete: function() {
+                $('#saveAttachment').prop('disabled', false);
+            }
+
+        });
+
+    });
+
+
+
+    // AJAX DELETE
+    $(document).on('click', '.deleteAttachment', function () {
+
+        var id = $(this).data('id');
+
+        swal({
+
+            title: 'Are you sure?',
+            text: 'You want to delete this attachment?',
+            type: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#DD6B55',
+            confirmButtonText: 'Yes, Delete',
+            cancelButtonText: 'Cancel',
+            closeOnConfirm: false
+
+        }, function(isConfirm) {
+
+            if (!isConfirm) {
+                return;
+            }
+
+            $.ajax({
+
+                url: '<?php echo ADMIN_PATH; ?>deleteSalesTrackingAttachment',
+                type: 'POST',
+
+                data: {
+                    id: id,
+                    report_id: reportId
+                },
+
+                dataType: 'json',
+
+                success: function(response) {
+
+                    if (response.status == true) {
+
+                        $('#attachmentRow' + id).remove();
+
+                        if ($('#attachmentTable tbody tr').length == 0) {
+
+                            $('#attachmentTable tbody').html(`
+                                <tr class="noAttachment">
+                                    <td colspan="4" class="text-center">
+                                        No attachments found.
+                                    </td>
+                                </tr>
+                            `);
+
+                        } else {
+                            updateSerialNumbers();
+                        }
+
+                        swal('Deleted!', response.message, 'success');
+
+                    } else {
+
+                        swal('Error!', response.message, 'error');
+
+                    }
+                },
+
+                error: function(xhr) {
+                    console.log(xhr.responseText);
+                    swal('Error!', 'Unable to delete attachment.', 'error');
+                }
+
+            });
+
+        });
+
+    });
+
+});
+</script>
+
+<?php } ?>
