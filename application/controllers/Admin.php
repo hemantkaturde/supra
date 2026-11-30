@@ -36384,15 +36384,8 @@ public function addsalestrackingattachment($report_id)
         return;
     }
 
-//     $data['salesTrackingData'] =
-//     $this->admin_model->getSalesTrackingReportDetails($report_id);
 
-// if (empty($data['salesTrackingData'])) {
-//     show_404();
-//     return;
-// }
-
-$data['invoiceNumber'] = $data['salesTrackingData']['invoice_number'];
+    $data['invoiceNumber'] = $data['salesTrackingData'];
 
     // Attachment Listing
     $data['attachments'] =

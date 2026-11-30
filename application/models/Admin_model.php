@@ -30704,11 +30704,54 @@ public function saveJobNumberWiseInsertDetails($cnc_id, $rows, $issued_by)
 
 
 // Get Main Sales Tracking Report Details
+// public function getSalesTrackingReportDetails($report_id)
+// {
+    
+//     return $this->db
+//         ->where('id', $report_id)
+//         ->get('tbl_sales_tracking_report')
+//         ->row_array();
+// }
+
+
 public function getSalesTrackingReportDetails($report_id)
 {
+
+    $this->db->select(
+        TBL_BUYER_MASTER.'.buyer_name,'.
+        TBL_PACKING_INSTRACTION_DETAILS.'.buyer_invoice_number as buyer_invoice_number'
+    );
+
+    $this->db->from(TBL_SALES_TRACKING_REPORT);
+
+    $this->db->join(
+        TBL_PACKING_INSTRACTION_DETAILS,
+        TBL_PACKING_INSTRACTION_DETAILS.'.id = '.TBL_SALES_TRACKING_REPORT.'.invoice_number'
+    );
+
+    $this->db->join(
+        TBL_PACKING_INSTRACTION,
+        TBL_PACKING_INSTRACTION.'.id = '.TBL_PACKING_INSTRACTION_DETAILS.'.packing_instract_id'
+    );
+
+    $this->db->join(
+        TBL_BUYER_PO_MASTER,
+        TBL_BUYER_PO_MASTER.'.id = '.TBL_PACKING_INSTRACTION.'.buyer_po_number'
+    );
+
+    $this->db->join(
+        TBL_BUYER_MASTER,
+        TBL_BUYER_MASTER.'.buyer_id = '.TBL_BUYER_PO_MASTER.'.buyer_name_id'
+    );
+
+    $this->db->join(
+        TBL_CHA_MASTER,
+        TBL_CHA_MASTER.'.cha_id = '.TBL_SALES_TRACKING_REPORT.'.CHA_forwarder'
+    );
+
     return $this->db
-        ->where('id', $report_id)
-        ->get('tbl_sales_tracking_report')
+        ->where(TBL_SALES_TRACKING_REPORT.'.id', (int)$report_id)
+        ->get()
         ->row_array();
 }
 

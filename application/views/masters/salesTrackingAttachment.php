@@ -25,7 +25,18 @@
                         <label>Invoice Number</label>
                         <p>
                             <?php echo htmlspecialchars(
-                                (string)$invoiceNumber,
+                                (string)$invoiceNumber['buyer_invoice_number'],
+                                ENT_QUOTES,
+                                'UTF-8'
+                            ); ?>
+                        </p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label>Buyer Name</label>
+                        <p>
+                            <?php echo htmlspecialchars(
+                                (string)$invoiceNumber['buyer_name'],
                                 ENT_QUOTES,
                                 'UTF-8'
                             ); ?>
