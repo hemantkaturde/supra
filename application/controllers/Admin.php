@@ -12597,9 +12597,11 @@ public function exportbuyerdetailsrecord($buyer_name,$part_number,$from_date,$to
 
     
     // create file name
-    $buyer_name = !empty($buyer_name) ? $buyer_name . '-' : '';
+    // $buyer_name = !empty($buyer_name) ? $buyer_name . '-' : '';
 
     $fileName = $buyer_name . date('d-m-Y') . '.xlsx'; 
+
+
 
     
     // load excel library
@@ -12639,6 +12641,9 @@ public function exportbuyerdetailsrecord($buyer_name,$part_number,$from_date,$to
         $objPHPExcel->getActiveSheet()->SetCellValue('L' . $rowCount, $element['remark']);
         $rowCount++;
     }
+
+
+     $fileName = $element['buyer_name'].'-'. date('d-m-Y') . '.xlsx'; 
 
     foreach(range('A','L') as $columnID) {
         $objPHPExcel->getActiveSheet()->getColumnDimension($columnID)->setAutoSize(true);
