@@ -12599,7 +12599,7 @@ public function exportbuyerdetailsrecord($buyer_name,$part_number,$from_date,$to
     // create file name
     // $buyer_name = !empty($buyer_name) ? $buyer_name . '-' : '';
 
-    $fileName = $buyer_name . date('d-m-Y') . '.xlsx'; 
+    //$fileName = $buyer_name . date('d-m-Y') . '.xlsx'; 
 
 
 
@@ -12641,9 +12641,20 @@ public function exportbuyerdetailsrecord($buyer_name,$part_number,$from_date,$to
         $objPHPExcel->getActiveSheet()->SetCellValue('L' . $rowCount, $element['remark']);
         $rowCount++;
     }
-    $buyer_name = !empty($element['buyer_name']) ? $element['buyer_name'] . '-' : '';
 
-    $fileName = $buyer_name . date('d-m-Y') . '.xlsx';
+    if($buyer_name){
+
+       $buyer_name = !empty($element['buyer_name']) ? $element['buyer_name'] . '-' : '';
+
+       $fileName = $buyer_name . date('d-m-Y') . '.xlsx';
+
+    }else{
+       $fileName = 'Buyer Order & Export Report - ' . date('d-m-Y') . '.xlsx';
+    }
+
+
+
+    
 
 
     foreach(range('A','L') as $columnID) {
