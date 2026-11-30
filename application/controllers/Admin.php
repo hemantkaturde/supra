@@ -12599,7 +12599,7 @@ public function exportbuyerdetailsrecord($buyer_name,$part_number,$from_date,$to
     // create file name
     $buyer_name = !empty($buyer_name) ? $buyer_name . '-' : '';
 
-    $fileName = 'Buyer Order & Exports Report - ' . $buyer_name . date('d-m-Y') . '.xlsx'; 
+    $fileName = $buyer_name . date('d-m-Y') . '.xlsx'; 
 
     
     // load excel library
