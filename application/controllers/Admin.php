@@ -12654,9 +12654,6 @@ public function exportbuyerdetailsrecord($buyer_name,$part_number,$from_date,$to
 
 
 
-    
-
-
     foreach(range('A','L') as $columnID) {
         $objPHPExcel->getActiveSheet()->getColumnDimension($columnID)->setAutoSize(true);
     }
