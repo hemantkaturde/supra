@@ -36752,6 +36752,14 @@ $(document).ready(function () {
                             </td>
 
                             <td>${escapeHtml(data.createdDtm)}</td>
+							
+                            <td>
+							  <a href="${escapeHtml(data.attachment_path)}"
+								download="${escapeHtml(data.attachment_name)}"
+								class="btn btn-success btn-xs">
+									<i class="fa fa-download"></i> Download
+								</a>
+                            </td>
 
                             <td>
                                 <button type="button"
