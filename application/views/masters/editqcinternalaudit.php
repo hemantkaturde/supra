@@ -469,7 +469,7 @@
                                                 <td>
                                                   <div class="footer-field">
                                                     <label> Doc. No. </label>
-                                                    <input type="text" name="input_30" value="SQ/PR/O55 Rev. 00" class="footer-input" value="<?=$qcinternalauditdata[0]['input_30'];?>">
+                                                    <input type="text" name="input_30" class="footer-input" value="<?=$qcinternalauditdata[0]['input_30'];?>">
                                                   </div>
                                                 </td>
                                               </tr>
@@ -686,6 +686,29 @@
     display: none;
 }
 
+/* Print-only selected dropdown text, including Select2 */
+@media print {
+    body.qc-printing .qc-table select.qc-print-select,
+    body.qc-printing .qc-table .select2-container.qc-print-select2-container {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    body.qc-printing .qc-table .qc-print-select-text {
+        display: inline-block !important;
+        visibility: visible !important;
+        width: 100% !important;
+        color: #000 !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        font-size: 10px !important;
+        line-height: 1.3 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+}
+
                             </style>
 
                             <!-- <script>
@@ -722,29 +745,49 @@ function printQCAudit() {
 <script>
 function printQCAudit() {
 
-    var auditNo = document.getElementById('qc_internal_audit_no').value;
+    var auditNoElement = document.getElementById('qc_internal_audit_no');
+    var auditNo = auditNoElement ? auditNoElement.value : '';
     var oldTitle = document.title;
 
     document.title = 'QC Internal Audit - ' + auditNo;
 
-    var selects = document.querySelectorAll('.qc-table select');
+    // Remove leftovers from any previous print attempt.
+    document.querySelectorAll('.qc-print-select-text').forEach(function(span) {
+        span.remove();
+    });
+
+    document.querySelectorAll('.qc-print-select2-container').forEach(function(container) {
+        container.classList.remove('qc-print-select2-container');
+    });
+
+    var selects = document.querySelectorAll('#qcinternalauditaddform .qc-table select');
 
     selects.forEach(function(select) {
 
-        var span = document.createElement('span');
+        var selectedOption = select.options[select.selectedIndex];
+        var selectedText = selectedOption ? selectedOption.text.trim() : '';
 
+        // Select2 renders a visible .select2-container next to the original select.
+        var select2Container = select.nextElementSibling;
+        var insertAfter = select;
+
+        if (select2Container && select2Container.classList.contains('select2-container')) {
+            select2Container.classList.add('qc-print-select2-container');
+            insertAfter = select2Container;
+        }
+
+        var span = document.createElement('span');
         span.className = 'qc-print-select-text';
-        span.textContent = select.options[select.selectedIndex]?.text || '';
+        span.textContent = selectedText;
 
         select.classList.add('qc-print-select');
-
-        select.parentNode.insertBefore(span, select.nextSibling);
-
+        insertAfter.parentNode.insertBefore(span, insertAfter.nextSibling);
     });
 
-    window.print();
+    document.body.classList.add('qc-printing');
 
-    setTimeout(function() {
+    function cleanup() {
+        document.body.classList.remove('qc-printing');
 
         document.querySelectorAll('.qc-print-select-text').forEach(function(span) {
             span.remove();
@@ -754,8 +797,16 @@ function printQCAudit() {
             select.classList.remove('qc-print-select');
         });
 
-        document.title = oldTitle;
+        document.querySelectorAll('.qc-print-select2-container').forEach(function(container) {
+            container.classList.remove('qc-print-select2-container');
+        });
 
-    }, 1000);
+        document.title = oldTitle;
+        window.removeEventListener('afterprint', cleanup);
+    }
+
+    window.addEventListener('afterprint', cleanup);
+
+    window.print();
 }
 </script>
