@@ -302,7 +302,7 @@
                                             <table class="qc-table" style="width: 100%">
                                               <tr>
                                                 <th> Check points </th>
-                                                <th> Resposible person </th>
+                                                <th> Responsible person </th>
                                                 <th> Observation </th>
                                               </tr>
                                               <!-- 1 -->
