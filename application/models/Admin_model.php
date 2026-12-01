@@ -30080,6 +30080,12 @@ public function getParameterData($params)
             'UTF-8'
         );
 
+        $row['setup_name'] = htmlspecialchars(
+            $value['setup_name'],
+            ENT_QUOTES,
+            'UTF-8'
+        );
+
         for ($i = 1; $i <= 12; $i++) {
 
             $row['parameter_'.$i] = htmlspecialchars(

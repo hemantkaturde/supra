@@ -64,7 +64,7 @@
                                     <tr style="background-color:#3c8dbc !important;color:#fff">
 
                                         <th>Part Number</th>
-
+                                        <th>Setup Name</th>
                                         <?php for($i=1; $i<=12; $i++) { ?>
                                             <th>Parameter <?php echo $i; ?></th>
                                         <?php } ?>

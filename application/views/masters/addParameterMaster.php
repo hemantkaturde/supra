@@ -26,7 +26,7 @@
 
                             <div class="row">
 
-                                <div class="col-md-6">
+                                <div class="col-md-4">
 
                                     <div class="form-group">
 
@@ -54,6 +54,31 @@
                                         </select>
 
                                         <span class="fc_id_error text-danger"></span>
+
+                                    </div>
+
+                                </div>
+
+
+                                 <div class="col-md-4">
+
+                                    <div class="form-group">
+
+                                        <label>
+                                           Setup Name
+                                            <span style="color:red">*</span>
+                                        </label>
+
+                                        <select name="setup_name"
+                                            id="setup_name"
+                                            class="form-control">
+                                            <option value="">Select Setup Name</option>
+                                            <option value="Setup 1">Setup 1</option>
+                                            <option value="Setup 2">Setup 2</option>
+                                            <option value="Setup 3">Setup 3</option>
+                                            <option value="Setup 4">Setup 4</option>
+                                        </select>
+                                        <span class="setup_name_error text-danger"></span>
 
                                     </div>
 

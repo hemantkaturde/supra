@@ -35320,6 +35320,7 @@ public function fetchParameter()
         $row = array();
 
         $row[] = $value['name'];
+        $row[] = $value['setup_name'];
 
         for ($i = 1; $i <= 12; $i++) {
             $row[] = $value['parameter_'.$i];
@@ -35356,6 +35357,13 @@ public function addnewParameter()
             'trim|required|integer'
         );
 
+
+        $this->form_validation->set_rules(
+            'setup_name',
+            'Setup Name',
+            'trim|required'
+        );
+
         if ($this->form_validation->run() == FALSE) {
 
             $response['status'] = 'failure';
@@ -35367,9 +35375,11 @@ public function addnewParameter()
         } else {
 
             $fc_id = (int)$this->input->post('fc_id');
+            $setup_name = $this->input->post('setup_name');
 
             $data = array(
-                'fc_id' => $fc_id
+                'fc_id' => $fc_id,
+                'setup_name' =>$setup_name
             );
 
             $hasParameter = false;
@@ -35465,6 +35475,14 @@ public function updateParameter($id)
             'trim|required|integer'
         );
 
+
+        
+        $this->form_validation->set_rules(
+            'setup_name',
+            'Setup Name',
+            'trim|required'
+        );
+
         if ($this->form_validation->run() == FALSE) {
 
             $response['status'] = 'failure';
@@ -35477,8 +35495,11 @@ public function updateParameter($id)
 
             $fc_id = (int)$this->input->post('fc_id');
 
+            $setup_name = $this->input->post('setup_name');
+
             $data = array(
-                'fc_id' => $fc_id
+                'fc_id' => $fc_id,
+                'setup_name' =>$setup_name
             );
 
             $hasParameter = false;

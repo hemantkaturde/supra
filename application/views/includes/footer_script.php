@@ -35532,7 +35532,8 @@ $(document).ready(function() {
             responsive: false,
 
             "columnDefs": [
-                { "width": "150px", "targets": 0 },
+                { "width": "75px", "targets": 0 },
+				 { "width": "75px", "targets": 1 },
                 { "width": "120px", "targets": "_all" }
             ],
 

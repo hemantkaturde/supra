@@ -31,7 +31,7 @@
 
                             <div class="row">
 
-                                <div class="col-md-6">
+                                <div class="col-md-4">
 
                                     <div class="form-group">
 
@@ -64,6 +64,32 @@
                                     </div>
 
                                 </div>
+
+
+                                <div class="col-md-4">
+
+                                    <div class="form-group">
+
+                                        <label>
+                                           Setup Name
+                                            <span style="color:red">*</span>
+                                        </label>
+
+                                        <select name="setup_name"
+                                            id="setup_name"
+                                            class="form-control">
+                                            <option value="">Select Setup Name</option>
+                                            <option value="Setup 1" <?php  if($parameterData['setup_name'] == 'Setup 1') { echo 'selected'; } ?>>Setup 1</option>
+                                            <option value="Setup 2" <?php  if($parameterData['setup_name'] == 'Setup 2') { echo 'selected'; } ?>>Setup 2</option>
+                                            <option value="Setup 3" <?php  if($parameterData['setup_name'] == 'Setup 3') { echo 'selected'; } ?>>Setup 3</option>
+                                            <option value="Setup 4" <?php  if($parameterData['setup_name'] == 'Setup 4') { echo 'selected'; } ?>>Setup 4</option>
+                                        </select>
+                                        <span class="setup_name_error text-danger"></span>
+
+                                    </div>
+
+                                </div>
+
 
                             </div>
 
