@@ -28251,7 +28251,7 @@ public function getRejectionrecordreturnitemdetailsforDisplay(){
         
 
             $this->db->select(TBL_REWORK_REJECTION.'.challan_no,'.TBL_FINISHED_GOODS.'.part_number,'.TBL_REWORK_REJECTION_ITEM.'.qty');
-            $this->db->join(TBL_REWORK_REJECTION_ITEM, TBL_REWORK_REJECTION_ITEM.'.rework_rejection_id = '.TBL_REWORK_REJECTION.'.rework_rejection_id');
+            $this->db->join(TBL_REWORK_REJECTION_ITEM, TBL_REWORK_REJECTION_ITEM.'.rework_rejection_id = '.TBL_REWORK_REJECTION.'.id');
             $this->db->join(TBL_FINISHED_GOODS, TBL_FINISHED_GOODS.'.fin_id = '.TBL_REWORK_REJECTION_ITEM.'.part_number');
             $this->db->join(TBL_VENDOR, TBL_VENDOR.'.ven_id = '.TBL_REWORK_REJECTION.'.vendor_name','left');
             $this->db->join(TBL_SUPPLIER, TBL_SUPPLIER.'.sup_id = '.TBL_REWORK_REJECTION.'.supplier_name','left');
