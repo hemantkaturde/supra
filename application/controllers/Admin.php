@@ -28258,7 +28258,7 @@ public function getRejectionrecordreturnitemdetailsforDisplay(){
             $this->db->join(TBL_VENDOR_PO_MASTER, TBL_VENDOR_PO_MASTER.'.id = '.TBL_REWORK_REJECTION.'.vendor_po_number','left');
             $this->db->join(TBL_SUPPLIER_PO_MASTER, TBL_SUPPLIER_PO_MASTER.'.id = '.TBL_REWORK_REJECTION.'.supplier_po_number','left');
 
-           // $this->db->where(TBL_REWORK_REJECTION.'.vendor_po_number', $vendor_po_number);
+            $this->db->where(TBL_REWORK_REJECTION.'.vendor_po_number', $vendor_po_number);
             $this->db->where(TBL_REWORK_REJECTION.'.status', 1);
            
             $query_result = $this->db->get(TBL_REWORK_REJECTION);
