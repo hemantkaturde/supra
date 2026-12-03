@@ -28250,66 +28250,8 @@ public function getRejectionrecordreturnitemdetailsforDisplay(){
             $this->table->set_template($style);
         
 
-            // $this->db->select(
-            //     TBL_REJECTION_FORM.'.rejection_number,'.
-            //     TBL_FINISHED_GOODS.'.part_number,'.
-            //     'SUM('.TBL_REJECTION_FORM_REJECTED_ITEM.'.qty_In_pcs) as total_order_qty'
-            // );
-
-            // $this->db->from(TBL_REJECTION_FORM);
-
-            // // JOIN with vendor PO master
-            // $this->db->join(
-            //     TBL_VENDOR_PO_MASTER,
-            //     TBL_VENDOR_PO_MASTER.'.id = '.TBL_REJECTION_FORM.'.vendor_po_number',
-            //     'inner'
-            // );
-
-            // // JOIN with vendor PO master item
-            // $this->db->join(
-            //     TBL_VENDOR_PO_MASTER_ITEM,
-            //     TBL_VENDOR_PO_MASTER_ITEM.'.vendor_po_id = '.TBL_VENDOR_PO_MASTER.'.id',
-            //     'inner'
-            // );
-
-            // // JOIN with finished goods
-            // $this->db->join(
-            //     TBL_FINISHED_GOODS,
-            //     TBL_FINISHED_GOODS.'.fin_id = '.TBL_VENDOR_PO_MASTER_ITEM.'.part_number_id',
-            //     'inner'
-            // );
-
-            // $this->db->join(
-            //     TBL_REJECTION_FORM_REJECTED_ITEM,
-            //     TBL_REJECTION_FORM_REJECTED_ITEM.'.rejection_form_id = '.TBL_REJECTION_FORM.'.id '.
-            //     'AND '.TBL_REJECTION_FORM_REJECTED_ITEM.'.item_id = '.TBL_VENDOR_PO_MASTER_ITEM.'.id '.
-            //     'AND '.TBL_REJECTION_FORM_REJECTED_ITEM.'.vendor_po_id = '.TBL_VENDOR_PO_MASTER.'.id',
-            //     'inner'
-            // );
-
-            // // WHERE clause
-            // $this->db->where(TBL_REJECTION_FORM.'.vendor_po_number', $vendor_po_number);
-
-            // // GROUP BY to support SUM()
-            // $this->db->group_by(array(
-            //     TBL_REJECTION_FORM.'.rejection_number',
-            //     TBL_FINISHED_GOODS.'.part_number'
-            // ));
-
-            // $query_result = $this->db->get();
-            // $data = $query_result->result_array();
-
-            // if($data){
-            //     echo $this->table->generate($query_result);
-
-            // }else{
-            //     echo '';
-            // }
-
-
-
             $this->db->select(TBL_REWORK_REJECTION.'.challan_no,'.TBL_FINISHED_GOODS.'.part_number,'.TBL_REWORK_REJECTION_ITEM.'.qty');
-            $this->db->join(TBL_REWORK_REJECTION_ITEM, TBL_REWORK_REJECTION.'.id = '.TBL_REWORK_REJECTION_ITEM.'.rework_rejection_id');
+            $this->db->join(TBL_REWORK_REJECTION_ITEM, TBL_REWORK_REJECTION_ITEM.'.rework_rejection_id = '.TBL_REWORK_REJECTION.'.rework_rejection_id');
             $this->db->join(TBL_FINISHED_GOODS, TBL_FINISHED_GOODS.'.fin_id = '.TBL_REWORK_REJECTION_ITEM.'.part_number');
             $this->db->join(TBL_VENDOR, TBL_VENDOR.'.ven_id = '.TBL_REWORK_REJECTION.'.vendor_name','left');
             $this->db->join(TBL_SUPPLIER, TBL_SUPPLIER.'.sup_id = '.TBL_REWORK_REJECTION.'.supplier_name','left');
@@ -28319,7 +28261,7 @@ public function getRejectionrecordreturnitemdetailsforDisplay(){
             $this->db->where(TBL_REWORK_REJECTION.'.vendor_po_number', $vendor_po_number);
             $this->db->where(TBL_REWORK_REJECTION.'.status', 1);
            
-            $query_result = $this->db->get();
+            $query_result = $this->db->get(TBL_REWORK_REJECTION);
             $data = $query_result->result_array();
 
             if($data){
