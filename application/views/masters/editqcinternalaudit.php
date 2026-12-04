@@ -6,7 +6,7 @@
                                 /* width: 100%; */
                                 border-collapse: collapse;
                                 table-layout: fixed;
-                                font-size: 12px;
+                                font-size: 14px;
                                 color: #000;
                               }
 
@@ -29,7 +29,7 @@
                                 /* outline: none; */
                                 /* background: transparent; */
                                 /* color: #000; */
-                                font-size: 12px;
+                                font-size: 14px;
                                 padding: 2px 3px;
                                 box-shadow: none;
                               }
@@ -151,13 +151,13 @@
                                 }
 
                                 .qc-table {
-                                  font-size: 10px;
+                                  font-size: 12px;
                                 }
 
                                 .qc-table input,
                                 .qc-table select,
                                 .qc-table textarea {
-                                  font-size: 10px;
+                                  font-size: 12px;
                                 }
 
                                 .footer-input {
@@ -447,7 +447,7 @@
                                                 </td>
                                                 <td>
                                                   <select name="input_28" class="form-control input-sm">
-                                                    <option value=""> Select </option>
+                                                    <option value=""> </option>
                                                     <option value="Sea" <?php if($qcinternalauditdata[0]['input_28']=='Sea'){ echo 'Selected';} ?>> By Sea </option>
                                                     <option value="Air" <?php if($qcinternalauditdata[0]['input_28']=='Air'){ echo 'Selected';} ?>> By Air </option>
                                                   </select>
@@ -538,7 +538,7 @@
         width: 100% !important;
         border-collapse: collapse !important;
         table-layout: fixed !important;
-        font-size: 10px !important;
+        font-size: 14px !important;
         page-break-inside: auto;
     }
 
@@ -566,7 +566,7 @@
         box-shadow: none !important;
         background: transparent !important;
         color: #000 !important;
-        font-size: 10px !important;
+        font-size: 14px !important;
         padding: 1px !important;
         appearance: none !important;
         -webkit-appearance: none !important;
@@ -671,7 +671,7 @@
         border: none !important;
         background: transparent !important;
         color: #000 !important;
-        font-size: 7.5px !important;
+        font-size: 10px !important;
         padding: 0 !important;
     }
 
@@ -702,7 +702,7 @@
         background: transparent !important;
         border: 0 !important;
         box-shadow: none !important;
-        font-size: 10px !important;
+        font-size: 14px !important;
         line-height: 1.3 !important;
         padding: 0 !important;
         margin: 0 !important;
