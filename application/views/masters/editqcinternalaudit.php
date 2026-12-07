@@ -538,7 +538,7 @@
         width: 100% !important;
         border-collapse: collapse !important;
         table-layout: fixed !important;
-        font-size: 10px !important;
+        font-size: 12px !important;
         page-break-inside: auto;
     }
 
