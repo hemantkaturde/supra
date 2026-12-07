@@ -51,7 +51,7 @@
                               .qc-title {
                                 text-align: center;
                                 font-weight: bold;
-                                font-size: 13px;
+                                font-size: 14px;
                                 padding: 7px !important;
                               }
 
@@ -151,13 +151,13 @@
                                 }
 
                                 .qc-table {
-                                  font-size: 12px;
+                                  font-size: 14px;
                                 }
 
                                 .qc-table input,
                                 .qc-table select,
                                 .qc-table textarea {
-                                  font-size: 12px;
+                                  font-size: 10px;
                                 }
 
                                 .footer-input {
@@ -200,7 +200,7 @@
                                         <div class="panel-body">
                                          <form role="form" id="qcinternalauditaddform" action="<?php echo base_url() ?>qcinternalauditaddform" method="post" role="form">
                                             <div class="row">
-                                              <div class="col-md-6">
+                                              <div class="col-md-6" style="margin-bottom: -26px">
                                                 <table class="qc-table">
                                                   <tr>
                                                     <td class="qc-label"> ID No.<span class="required">*</span></td>
@@ -538,7 +538,7 @@
         width: 100% !important;
         border-collapse: collapse !important;
         table-layout: fixed !important;
-        font-size: 14px !important;
+        font-size: 10px !important;
         page-break-inside: auto;
     }
 
@@ -671,7 +671,7 @@
         border: none !important;
         background: transparent !important;
         color: #000 !important;
-        font-size: 10px !important;
+        font-size: 12px !important;
         padding: 0 !important;
     }
 
