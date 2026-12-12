@@ -29952,9 +29952,11 @@ public function isValidFC($fc_id)
 
 
 
-public function checkFCExists($fc_id, $id = '')
+public function checkFCExists($fc_id,$setup_name, $id = '')
 {
     $this->db->where('fc_id', $fc_id);
+    $this->db->where('setup_name', $setup_name);
+    
     $this->db->where('status', 1);
 
     if (!empty($id)) {

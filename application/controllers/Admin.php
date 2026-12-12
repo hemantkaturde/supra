@@ -35466,7 +35466,7 @@ public function addnewParameter()
                 );
 
             } elseif (
-                $this->admin_model->checkFCExists($fc_id) > 0
+                $this->admin_model->checkFCExists($fc_id,$setup_name) > 0
             ) {
 
                 $response['status'] = 'failure';
@@ -35588,7 +35588,7 @@ public function updateParameter($id)
                 );
 
             } elseif (
-                $this->admin_model->checkFCExists($fc_id, $id) > 0
+                $this->admin_model->checkFCExists($fc_id,$setup_name,$id) > 0
             ) {
 
                 $response['status'] = 'failure';
