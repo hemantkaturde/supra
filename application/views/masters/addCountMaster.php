@@ -76,7 +76,7 @@
                                                 <small>(Value in Minutes)</small>
                                             </label>
 
-                                            <input type="number"
+                                            <input type="text"
                                                 name="setup_<?php echo $i; ?>"
                                                 id="setup_<?php echo $i; ?>"
                                                 class="form-control"
