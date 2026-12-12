@@ -35754,7 +35754,7 @@ public function addnewCount()
             $this->form_validation->set_rules(
                 'setup_'.$i,
                 'Setup '.$i,
-                'trim|integer'
+                'trim'
             );
         }
 
@@ -35864,7 +35864,7 @@ public function updateCount($id)
             $this->form_validation->set_rules(
                 'setup_'.$i,
                 'Setup '.$i,
-                'trim|integer'
+                'trim'
             );
         }
 
