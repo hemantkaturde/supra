@@ -35920,7 +35920,7 @@ public function updateCount($id)
                     $data['setup_'.$i] =
                         ($value === '' || $value === NULL)
                         ? NULL
-                        : (int)$value;
+                        : $value;
                 }
 
                 $result = $this->admin_model->saveCountMaster($id, $data);
