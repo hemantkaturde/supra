@@ -29517,6 +29517,7 @@ public function checklotnumberisexitsornotadd($usp_incoming_item_id,$lot_no,$pre
                         ) AS group_concat_value,
                         CONCAT(" . TBL_VENDOR_PO_MASTER . ".po_number, ' - ', " . TBL_VENDOR . ".vendor_name) AS vendor_info,
                         " . TBL_CHECKLIST_REPORT_PART_INSPECTION_DATE . ".inspection_report_date AS inspection_report_date,
+                        " . TBL_CHECKLIST_REPORT_PART_INSPECTION_DATE . ".checked_by AS checked_by,
                         " . TBL_CHECKLIST_REPORT_PART_INSPECTION_DATE . ".sampling_by AS sampling_by,
                         " . TBL_CHECKLIST_REPORT_PART_INSPECTION_DATE . ".team_name AS team_name,
                         " . TBL_CHECKLIST_REPORT_PART_INSPECTION_DATE . ".verified_by AS verified_by,
