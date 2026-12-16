@@ -34324,7 +34324,9 @@ public function printchecklistreport($id)
                 ' . nl2br($e('vendor_po_number')) . 
             '</td>
             <td>' . nl2br($e('sampling_by')) . '</td>
-            <td>' . nl2br($e('report_number')) . '</td>
+            <td>' . nl2br($e('report_number')) . '<br>
+                ' . nl2br($e('inspection_checked_by')) . 
+            '</td>
             <td>' . nl2br($e('inspection_report_date')) . '</td>
             <td>' . $e('team_name') . '</td>
             <td>' . $e('verified_by') . '</td>

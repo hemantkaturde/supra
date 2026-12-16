@@ -29347,8 +29347,6 @@ public function checklotnumberisexitsornotadd($usp_incoming_item_id,$lot_no,$pre
                       $inspection_report_date_array[] = '';
 
                     }
-
-                  
                 }
 
                 // Remove duplicate dates
@@ -29374,6 +29372,37 @@ public function checklotnumberisexitsornotadd($usp_incoming_item_id,$lot_no,$pre
                 $inspection_report_number_array = array_unique($inspection_report_number_array);
 
                 $inspection_report_number_valu = implode(",\n", $inspection_report_number_array);
+
+
+
+
+                $inspection_checked_by_array = [];
+
+                foreach ($getIncomingdatadatagrouping as $row) {
+
+                    $value = $row['inspection_checked_by'] ?? '';
+
+                    if($value){
+
+                    $parts = explode(' - ', $value, 2);
+
+                    $date = date('d-m-Y', strtotime(trim($parts[0] ?? '')));
+
+                    $inspection_checked_by_array[] = $date;
+
+
+                    }else{
+                      $inspection_checked_by_array[] = '';
+
+                    }
+                }
+
+                // Remove duplicate dates
+                $inspection_checked_by_array = array_unique($inspection_checked_by_array);
+
+                $inspection_checked_by_valu = implode(",\n", $inspection_checked_by_array);
+
+
 
 
 
@@ -29457,6 +29486,7 @@ public function checklotnumberisexitsornotadd($usp_incoming_item_id,$lot_no,$pre
 
 
                  $data[$counter]['report_number'] =  $inspection_report_number_valu; 
+                 $data[$counter]['inspection_checked_by'] =  $inspection_checked_by_valu; 
                  $data[$counter]['team_name'] =  $inspection_team_name_value;
                  $data[$counter]['verified_by'] =  $inspection_team_verified_by_value;
                  $data[$counter]['approved_by'] =  $inspection_approved_by_by_value;
