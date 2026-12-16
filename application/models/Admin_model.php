@@ -29386,9 +29386,9 @@ public function checklotnumberisexitsornotadd($usp_incoming_item_id,$lot_no,$pre
 
                     $parts = explode(' - ', $value, 2);
 
-                    $date = date('d-m-Y', strtotime(trim($parts[0] ?? '')));
+                   // $date = date('d-m-Y', strtotime(trim($parts[0] ?? '')));
 
-                    $inspection_checked_by_array[] = $date;
+                    $inspection_checked_by_array[] =$parts[0];
 
 
                     }else{
