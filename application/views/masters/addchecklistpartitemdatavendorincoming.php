@@ -94,7 +94,7 @@
                                     <div class="col-md-3">
                                         <div class="form-group">
                                             <label for="inspection_checked_by">Checked By</label>
-                                            <input type="text" class="form-control datepicker" id="inspection_checked_by"  name="inspection_checked_by">
+                                            <input type="text" class="form-control" id="inspection_checked_by"  name="inspection_checked_by">
                                             <p class="error inspection_checked_by_error"></p>
                                         </div>
                                     </div>
