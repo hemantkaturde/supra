@@ -33918,20 +33918,22 @@ $('#export_excel').on('click', function() {
 											{
 											
 												$('#report_number').val('');
-												$('#inspection_report_date').val('');	
+												$('#inspection_report_date').val('');
+												$('#inspection_checked_by').val('');		
 											}
 											else
 											{
 												
 												$('#report_number').val(get_buyerdata.report_number);
 												$('#inspection_report_date').val(get_buyerdata.inspection_report_date);	
+												$('#inspection_checked_by').val(get_buyerdata.checked_by);	
 											}
 									},
 										error: function (jqXHR, textStatus, errorThrown)
 										{
 											    $('#report_number').val('');
-												$('#inspection_report_date').val('');	
-											
+												$('#inspection_report_date').val('');
+												$('#inspection_checked_by').val('');		
 										}
 									});
 			        return false;				

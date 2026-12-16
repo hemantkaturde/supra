@@ -28473,7 +28473,8 @@ public function checklotnumberisexitsornotadd($usp_incoming_item_id,$lot_no,$pre
         $this->db->select(
             TBL_TDIR . '.id,' .
             TBL_TDIR . '.report_number,' .
-            TBL_TDIR . '.inspection_report_date'
+            TBL_TDIR . '.inspection_report_date,'.
+            TBL_TDIR . '.checked_by'
         );
 
         $this->db->where(TBL_TDIR . '.part_number', $part_numner_id_og);

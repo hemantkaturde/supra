@@ -33577,6 +33577,7 @@ public function deletesupplieritemattachment(){
                 $this->form_validation->set_rules('vendor_po_id','Vendor PO ID','trim');
                 $this->form_validation->set_rules('report_number','Report Number','trim');
                 $this->form_validation->set_rules('inspection_report_date','Inspection Report Date','trim');
+                $this->form_validation->set_rules('inspection_checked_by','Inspection Checked By','trim');
                 $this->form_validation->set_rules('sampling_by','Sampling By','trim');
                 $this->form_validation->set_rules('team_name','Team Name','trim');
                 $this->form_validation->set_rules('verified_by','Verified By','trim');
@@ -33602,6 +33603,7 @@ public function deletesupplieritemattachment(){
                         'vendor_po_id'     => trim($this->input->post('vendor_po_id')),
                         'report_number'     => trim($this->input->post('report_number')),
                         'inspection_report_date'     => trim($this->input->post('inspection_report_date')),
+                        'inspection_checked_by'     => trim($this->input->post('inspection_checked_by')),
                         'sampling_by'     => trim($this->input->post('sampling_by')),
                         'team_name'     => trim($this->input->post('team_name')),
                         'verified_by'     => trim($this->input->post('verified_by')),
