@@ -798,7 +798,20 @@ $route['saveSalesTrackingAttachment'] = 'Admin/saveSalesTrackingAttachment';
 $route['deleteSalesTrackingAttachment'] = 'Admin/deleteSalesTrackingAttachment';
 
 
+$route['addnewInprocessDimensionalReport/(:num)'] ='Admin/addnewInprocessDimensionalReport/$1';
+$route['editInprocessDimensionalReport/(:num)/(:num)'] ='Admin/editInprocessDimensionalReport/$1/$2';
+$route['fetchInprocessDimensionalReport'] ='Admin/fetchInprocessDimensionalReport';
+$route['saveInprocessDimensionalReport'] ='Admin/saveInprocessDimensionalReport';
+$route['deleteInprocessDimensionalReport'] = 'Admin/deleteInprocessDimensionalReport';
 
+
+$route['inprocessdaimensionalreport/(:num)'] ='Admin/inprocessdaimensionalreport/$1';
+$route['addnewInprocessDimensionalReport/(:num)'] ='Admin/addnewInprocessDimensionalReport/$1';
+$route['editInprocessDimensionalReport/(:num)/(:num)'] ='Admin/editInprocessDimensionalReport/$1/$2';
+
+//$route['fetchInprocessDimensionalReport'] ='Admin/fetchInprocessDimensionalReport';
+
+//$route['saveInprocessDimensionalReport'] ='Admin/saveInprocessDimensionalReport';
 
 
 /* End of file routes.php */
