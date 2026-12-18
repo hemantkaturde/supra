@@ -30858,6 +30858,32 @@ public function getOperatorList()
         ->result_array();
 }
 
+
+
+public function operationList($part_id)
+{
+    return $this->db
+        ->select('parameter_id, setup_name')
+        ->from('tbl_parameter')
+        ->where('fc_id', $part_id)
+        ->order_by('setup_name', 'ASC')
+        ->get()
+        ->result_array();
+}
+
+
+
+public function machinmasterList()
+{
+    return $this->db
+        ->select('machine_id, machine_no')
+        ->from('tbl_machine')
+        ->order_by('machine_id', 'DESC')
+        ->get()
+        ->result_array();
+}
+
+
 public function getCNCJobDetails($cnc_id)
 {
     $this->db->select('
@@ -30867,7 +30893,8 @@ public function getCNCJobDetails($cnc_id)
         cnc.part_description,
         cnc.material_grade,
         cnc.vendor_po_qty,
-        fg.part_number
+        fg.part_number,
+        fg.fin_id
     ');
 
     $this->db->from('tbl_cnc_master as cnc');

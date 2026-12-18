@@ -36650,12 +36650,16 @@ public function addnewInprocessDimensionalReport($cnc_id)
 
     $data['cncData'] = $this->admin_model->getCNCJobDetails($cnc_id);
 
+
+
     if (empty($data['cncData'])) {
         show_404();
         return;
     }
 
     $data['operatorList'] = $this->admin_model->getOperatorList();
+    $data['operationList'] = $this->admin_model->operationList($data['cncData']['fin_id']);
+    $data['machinmasterList'] = $this->admin_model->machinmasterList();
 
     $data['report'] = array();
     $data['details'] = array();

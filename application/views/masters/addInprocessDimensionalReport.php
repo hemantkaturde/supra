@@ -2,7 +2,9 @@
 <?php
 $cncId = (int)($cncData['cnc_id'] ?? 0);
 $reportId = (int)($report['id'] ?? 0);
-$isEdit = $reportId > 0;
+$isEdit = ($reportId > 0);
+
+$details = !empty($details) ? $details : array();
 
 $timeColumns = array(
     'time_7_8'     => '7:00 - 8:00',
@@ -16,132 +18,298 @@ $timeColumns = array(
     'time_230_330' => '2:30 - 3:30'
 );
 
-$details = !empty($details) ? $details : array();
-
 for ($i = count($details); $i < 12; $i++) {
     $details[] = array();
 }
 ?>
 
+<style>
+.idr-wrapper {
+    padding: 15px;
+}
+.idr-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 15px;
+    border: 2px solid #333;
+    margin-bottom: 20px;
+    background: #f5f7fa;
+}
+.idr-section {
+    background: #fff;
+    border: 1px solid #d5dce5;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,.05);
+}
+.idr-section-title {
+    background: #eaf2f8;
+    padding: 12px 15px;
+    font-size: 16px;
+    font-weight: 700;
+    border-bottom: 1px solid #d5dce5;
+}
+.idr-section-body {
+    padding: 20px;
+}
+.idr-form label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+}
+.idr-form .form-group {
+    margin-bottom: 18px;
+}
+.idr-form .form-control {
+    height: 38px;
+    border-radius: 4px;
+}
+.idr-table th {
+    background: #eaf2f8;
+    text-align: center;
+    vertical-align: middle !important;
+    white-space: nowrap;
+}
+.idr-table td {
+    vertical-align: middle !important;
+    padding: 5px !important;
+}
+.idr-table input {
+    min-width: 85px;
+    text-align: center;
+}
+.idr-table .parameter-input {
+    min-width: 160px;
+    text-align: left;
+}
+.idr-actions {
+    padding: 15px;
+    background: #f9fafb;
+    border-top: 1px solid #ddd;
+}
+.idr-required {
+    color: #dd4b39;
+}
+@media(max-width:767px) {
+    .idr-wrapper {
+        padding: 5px;
+    }
+    .idr-section-body {
+        padding: 12px;
+    }
+    .idr-title {
+        font-size: 18px;
+    }
+}
+</style>
+
 <div class="content-wrapper">
 
     <section class="content-header">
-        <h1><?= $isEdit ? 'Edit' : 'Add' ?> Inprocess Dimensional Report</h1>
+        <h1>
+            <i class="fa fa-file-text-o"></i>
+            <?= $isEdit ? 'Edit' : 'Add' ?> Inprocess Dimensional Report
+        </h1>
     </section>
 
-    <section class="content">
+    <section class="content idr-wrapper">
 
         <form id="dimensionalReportForm">
 
             <input type="hidden" name="cnc_id" value="<?= $cncId ?>">
             <input type="hidden" name="report_id" value="<?= $reportId ?>">
 
-            <div class="box box-primary">
+            <div class="idr-title">
+                INPROCESS DIMENSIONAL REPORT
+            </div>
 
-                <div class="box-header with-border">
-                    <h3 class="box-title">Job Information</h3>
+            <!-- REPORT INFORMATION -->
+
+            <div class="idr-section">
+
+                <div class="idr-section-title">
+                    <i class="fa fa-info-circle"></i>
+                    Report Information
                 </div>
 
-                <div class="box-body">
+                <div class="idr-section-body">
 
                     <div class="row">
 
-                        <div class="col-md-3">
-                            <label>Job No.</label>
-                            <input type="text" class="form-control"
-                                   name="job_no"
-                                   value="<?= html_escape($report['job_no'] ?? $cncData['job_no'] ?? '') ?>">
+                        <!-- OPERATOR -->
+                        <div class="col-md-3 col-sm-6">
+                            <div class="form-group">
+                                <label>
+                                      Operator Name
+                                    <span class="idr-required">*</span>
+                                </label>
+
+                                <select name="operator_id"
+                                        class="form-control"
+                                        required>
+                                    <option value="">Select Operator</option>
+
+                                    <?php if (!empty($operatorList)) {
+                                        foreach ($operatorList as $operator) { ?>
+                                            <option value="<?= $operator['operator_id'] ?>"
+                                                <?= (($report['operator_id'] ?? '') == $operator['operator_id']) ? 'selected' : '' ?>>
+                                                <?= html_escape($operator['operator_name']) ?>
+                                            </option>
+                                    <?php }
+                                    } ?>
+                                </select>
+                            </div>
                         </div>
 
-                        <div class="col-md-3">
-                            <label>Operation</label>
-                            <input type="text" class="form-control"
-                                   name="operation"
-                                   value="<?= html_escape($report['operation'] ?? '') ?>">
+                        <!-- JOB NO -->
+                        <div class="col-md-3 col-sm-6">
+                            <div class="form-group">
+                                <label>Job No.</label>
+
+                                <input type="text"
+                                       name="job_no"
+                                       class="form-control"
+                                       value="<?= html_escape($report['job_no'] ?? $cncData['job_no'] ?? '') ?>"
+                                       readonly>
+                            </div>
                         </div>
 
-                        <div class="col-md-3">
-                            <label>Des. / SS</label>
-                            <input type="text" class="form-control"
-                                   name="des_ss"
-                                   value="<?= html_escape($report['des_ss'] ?? '') ?>">
+                        <!-- OPERATION -->
+                       <div class="col-md-3 col-sm-6">
+                            <div class="form-group">
+                                <label>3. Operation</label>
+
+                                <select name="parameter_id" class="form-control">
+                                    <option value="">Select Operation</option>
+
+                                    <?php if (!empty($operationList)) {
+                                        foreach ($operationList as $operation) { ?>
+
+                                            <option value="<?= $operation['parameter_id'] ?>"
+                                                <?= (($report['parameter_id'] ?? '') == $operation['parameter_id']) ? 'selected' : '' ?>>
+                                                <?= html_escape($operation['setup_name']) ?>
+                                            </option>
+
+                                    <?php }
+                                    } ?>
+                                </select>
+                            </div>
                         </div>
 
-                        <div class="col-md-3">
-                            <label>Part No.</label>
-                            <input type="text" class="form-control"
-                                   name="part_no"
-                                   value="<?= html_escape($report['part_no'] ?? $cncData['part_number'] ?? '') ?>">
+                        <!-- MACHINE NO -->
+                        <div class="col-md-3 col-sm-6">
+                            <div class="form-group">
+                                <label>Machine No.</label>
+
+                                <select name="machine_id" class="form-control">
+                                    <option value="">Select Machine</option>
+
+                                    <?php if (!empty($machinmasterList)) {
+                                        foreach ($machinmasterList as $machine) { ?>
+                                            <option value="<?= $machine['machine_id'] ?>"
+                                                <?= (($report['machine_id'] ?? '') == $machine['machine_id']) ? 'selected' : '' ?>>
+                                                <?= html_escape($machine['machine_no']) ?>
+                                            </option>
+                                    <?php }
+                                    } ?>
+                                </select>
+                            </div>
                         </div>
 
                     </div>
 
-                    <br>
+                    <div class="row">
+
+                        <!-- DOCUMENT NO -->
+                        <div class="col-md-3 col-sm-6">
+                            <div class="form-group">
+                                <label>Document No.</label>
+
+                                <input type="text"
+                                       name="document_no"
+                                       class="form-control"
+                                       value="<?= html_escape($report['document_no'] ?? 'SQ/IDR/45 rev.01') ?>">
+                            </div>
+                        </div>
+
+                        <!-- PART NO -->
+                        <div class="col-md-3 col-sm-6">
+                            <div class="form-group">
+                                <label>Part No.</label>
+
+                                <input type="text"
+                                       name="part_no"
+                                       class="form-control"
+                                       value="<?= html_escape($report['part_no'] ?? $cncData['part_number'] ?? '') ?>"
+                                       readonly>
+                            </div>
+                        </div>
+
+                        <!-- FG -->
+                        <div class="col-md-3 col-sm-6">
+                            <div class="form-group">
+                                <label>F.G</label>
+
+                                <input type="text"
+                                       name="fg"
+                                       class="form-control"
+                                       value="<?= html_escape($report['fg'] ?? $cncData['part_description'] ?? '') ?>"
+                                       placeholder="Enter F.G">
+
+                            </div>
+                        </div>
+
+                        <!-- MATERIAL GRADE -->
+                        <div class="col-md-3 col-sm-6">
+                            <div class="form-group">
+                                <label>Material Grade</label>
+
+                                <input type="text"
+                                       name="material_grade"
+                                       class="form-control"
+                                       value="<?= html_escape($report['material_grade'] ?? $cncData['material_grade'] ?? '') ?>">
+
+                                <small class="text-muted">Raw Material / Profile 2 points</small>
+                            </div>
+                        </div>
+
+                    </div>
 
                     <div class="row">
 
-                        <div class="col-md-3">
-                            <label>Operator <span class="text-danger">*</span></label>
-                            <select name="operator_id" class="form-control" required>
-                                <option value="">Select Operator</option>
-                                <?php foreach ($operatorList as $operator) { ?>
-                                    <option value="<?= $operator['operator_id'] ?>"
-                                        <?= (isset($report['operator_id']) &&
-                                             $report['operator_id'] == $operator['operator_id'])
-                                             ? 'selected' : '' ?>>
-                                        <?= html_escape($operator['operator_name']) ?>
+                        <!-- SHIFT -->
+                        <div class="col-md-3 col-sm-6">
+                            <div class="form-group">
+                                <label>Shift</label>
+
+                                <select name="shift" class="form-control">
+                                    <option value="">Select Shift</option>
+
+                                    <option value="Shift 1"
+                                        <?= (($report['shift'] ?? '') == 'Shift 1') ? 'selected' : '' ?>>
+                                        Shift 1
                                     </option>
-                                <?php } ?>
-                            </select>
+
+                                    <option value="Shift 2"
+                                        <?= (($report['shift'] ?? '') == 'Shift 2') ? 'selected' : '' ?>>
+                                        Shift 2
+                                    </option>
+                                </select>
+                            </div>
                         </div>
 
-                        <div class="col-md-3">
-                            <label>Shift</label>
-                            <input type="text" name="shift" class="form-control"
-                                   value="<?= html_escape($report['shift'] ?? '') ?>">
-                        </div>
+                        <!-- DATE -->
+                        <div class="col-md-3 col-sm-6">
+                            <div class="form-group">
+                                <label>Date</label>
 
-                        <div class="col-md-3">
-                            <label>Document No.</label>
-                            <input type="text" name="document_no" class="form-control"
-                                   value="<?= html_escape($report['document_no'] ?? '') ?>">
-                        </div>
-
-                        <div class="col-md-3">
-                            <label>Material Grade</label>
-                            <input type="text" name="material_grade" class="form-control"
-                                   value="<?= html_escape($report['material_grade'] ?? $cncData['material_grade'] ?? '') ?>">
-                        </div>
-
-                    </div>
-
-                    <br>
-
-                    <div class="row">
-
-                        <div class="col-md-3">
-                            <label>Lot Qty</label>
-                            <input type="number" step="0.01" name="lot_qty"
-                                   class="form-control"
-                                   value="<?= html_escape($report['lot_qty'] ?? $cncData['vendor_po_qty'] ?? '') ?>">
-                        </div>
-
-                        <div class="col-md-3">
-                            <label>Report Date</label>
-                            <input type="date" name="report_date" class="form-control"
-                                   value="<?= html_escape($report['report_date'] ?? date('Y-m-d')) ?>">
-                        </div>
-
-                        <div class="col-md-3">
-                            <label>Inspected By</label>
-                            <input type="text" name="inspected_by" class="form-control"
-                                   value="<?= html_escape($report['inspected_by'] ?? '') ?>">
-                        </div>
-
-                        <div class="col-md-3">
-                            <label>Operator Sign</label>
-                            <input type="text" name="operator_sign" class="form-control"
-                                   value="<?= html_escape($report['operator_sign'] ?? '') ?>">
+                                <input type="date"
+                                       name="report_date"
+                                       class="form-control"
+                                       value="<?= html_escape($report['report_date'] ?? date('Y-m-d')) ?>">
+                            </div>
                         </div>
 
                     </div>
@@ -149,26 +317,34 @@ for ($i = count($details); $i < 12; $i++) {
                 </div>
             </div>
 
-            <!-- DIMENSIONAL DETAILS -->
+            <!-- DIMENSIONAL MEASUREMENT -->
 
-            <div class="box box-info">
+            <div class="idr-section">
 
-                <div class="box-header with-border">
-                    <h3 class="box-title">Inprocess Dimensional Measurements</h3>
+                <div class="idr-section-title">
+                    <i class="fa fa-table"></i>
+                    Dimensional Measurement Details
                 </div>
 
-                <div class="box-body">
+                <div class="idr-section-body">
+
+                    <p class="text-muted">
+                        Enter parameter and hourly measurement values.
+                    </p>
 
                     <div class="table-responsive">
-                        <table class="table table-bordered table-striped">
+
+                        <table class="table table-bordered table-striped idr-table">
 
                             <thead>
                                 <tr>
-                                    <th>Sr. No.</th>
+                                    <th width="60">Sr. No.</th>
                                     <th>Parameter</th>
+
                                     <?php foreach ($timeColumns as $label) { ?>
                                         <th><?= $label ?></th>
                                     <?php } ?>
+
                                 </tr>
                             </thead>
 
@@ -177,9 +353,12 @@ for ($i = count($details); $i < 12; $i++) {
                             <?php for ($i = 0; $i < 12; $i++) {
                                 $detail = $details[$i] ?? array();
                             ?>
+
                                 <tr>
-                                    <td>
-                                        <?= $i + 1 ?>
+
+                                    <td class="text-center">
+                                        <strong><?= $i + 1 ?></strong>
+
                                         <input type="hidden"
                                                name="details[<?= $i ?>][sr_no]"
                                                value="<?= $i + 1 ?>">
@@ -188,42 +367,138 @@ for ($i = count($details); $i < 12; $i++) {
                                     <td>
                                         <input type="text"
                                                name="details[<?= $i ?>][parameter]"
-                                               class="form-control"
+                                               class="form-control parameter-input"
                                                value="<?= html_escape($detail['parameter'] ?? '') ?>">
                                     </td>
 
                                     <?php foreach ($timeColumns as $column => $label) { ?>
+
                                         <td>
                                             <input type="text"
                                                    name="details[<?= $i ?>][<?= $column ?>]"
                                                    class="form-control"
                                                    value="<?= html_escape($detail[$column] ?? '') ?>">
                                         </td>
+
                                     <?php } ?>
 
                                 </tr>
+
                             <?php } ?>
 
                             </tbody>
+
                         </table>
+
                     </div>
 
                 </div>
             </div>
 
-            <div class="box-footer">
-                <button type="submit" id="saveReportBtn" class="btn btn-success">
-                    <i class="fa fa-save"></i>
-                    <?= $isEdit ? 'Update Report' : 'Save Report' ?>
-                </button>
+            <!-- SAVE / BACK -->
 
-                <a href="<?= ADMIN_PATH ?>inprocessdaimensionalreport/<?= $cncId ?>"
-                   class="btn btn-default">
-                    Back
-                </a>
+            <div class="idr-section">
+
+                <div class="idr-actions">
+
+                    <button type="submit"
+                            id="saveReportBtn"
+                            class="btn btn-success">
+                        <i class="fa fa-save"></i>
+                        <?= $isEdit ? 'Update Report' : 'Save Report' ?>
+                    </button>
+
+                    <a href="<?= ADMIN_PATH ?>inprocessdaimensionalreport/<?= $cncId ?>"
+                       class="btn btn-default">
+                        <i class="fa fa-arrow-left"></i>
+                        Back
+                    </a>
+
+                </div>
+
             </div>
 
         </form>
 
     </section>
 </div>
+
+<!-- AJAX SAVE / UPDATE -->
+
+<script>
+$(document).ready(function () {
+
+    $('#dimensionalReportForm').on('submit', function (e) {
+
+        e.preventDefault();
+
+        var form = $(this);
+        var saveBtn = $('#saveReportBtn');
+
+        if (!form[0].checkValidity()) {
+            form[0].reportValidity();
+            return false;
+        }
+
+        $.ajax({
+            url: "<?= ADMIN_PATH ?>saveInprocessDimensionalReport",
+            type: "POST",
+            data: form.serialize(),
+            dataType: "json",
+
+            beforeSend: function () {
+                saveBtn.prop('disabled', true);
+                saveBtn.html(
+                    '<i class="fa fa-spinner fa-spin"></i> Saving...'
+                );
+            },
+
+            success: function (response) {
+
+                if (response.status) {
+
+                    Swal.fire({
+                        title: 'Success!',
+                        text: response.message,
+                        icon: 'success'
+                    }).then(function () {
+                        window.location.href = response.redirect;
+                    });
+
+                } else {
+
+                    Swal.fire(
+                        'Error!',
+                        response.message,
+                        'error'
+                    );
+
+                    saveBtn.prop('disabled', false);
+                    saveBtn.html(
+                        '<?= $isEdit ? 'Update Report' : 'Save Report' ?>'
+                    );
+                }
+            },
+
+            error: function (xhr) {
+
+                console.log(xhr.responseText);
+
+                Swal.fire(
+                    'Error!',
+                    'Something went wrong while saving the report.',
+                    'error'
+                );
+
+                saveBtn.prop('disabled', false);
+                saveBtn.html(
+                    '<?= $isEdit ? 'Update Report' : 'Save Report' ?>'
+                );
+            }
+        });
+
+        return false;
+    });
+
+});
+</script>
