@@ -3,6 +3,7 @@
 $cncId = (int)($cncData['cnc_id'] ?? 0);
 $reportId = (int)($report['id'] ?? 0);
 $isEdit = ($reportId > 0);
+$selectedShift = $report['shift'] ?? '';
 
 $details = !empty($details) ? $details : array();
 
@@ -324,9 +325,6 @@ for ($i = count($details); $i < 12; $i++) {
                                        class="form-control"
                                        value="<?= html_escape($report['material_grade'] ?? $cncData['material_grade'] ?? '') ?>">
 
-                                <small class="text-muted">
-                                    Raw Material / Profile 2 points
-                                </small>
                             </div>
                         </div>
 
@@ -339,7 +337,7 @@ for ($i = count($details); $i < 12; $i++) {
                             <div class="form-group">
                                 <label>Shift</label>
 
-                                <select name="shift" class="form-control">
+                                <select name="shift" id="shift" class="form-control">
 
                                     <option value="">Select Shift</option>
 
@@ -401,11 +399,11 @@ for ($i = count($details); $i < 12; $i++) {
 
                                     <?php foreach ($timeColumns as $column => $label) { ?>
 
-                                        <th><?= $label ?></th>
+                                        <th class="time-heading" data-slot="<?= array_search($column, array_keys($timeColumns), true) + 1 ?>"><?= $label ?></th>
 
                                         <?php if ($column === 'time_12_1') { ?>
 
-                                            <th class="lunch-header">
+                                            <th class="lunch-header break-heading">
                                                 1:00 PM - 1:30 PM
                                                 <br>
                                                 LUNCH BREAK
@@ -444,16 +442,16 @@ for ($i = count($details); $i < 12; $i++) {
 
                                     <?php foreach ($timeColumns as $column => $label) { ?>
 
-                                        <td>
+                                        <td class="time-cell" data-slot="<?= array_search($column, array_keys($timeColumns), true) + 1 ?>">
                                             <input type="text"
                                                    name="details[<?= $i ?>][<?= $column ?>]"
-                                                   class="form-control"
+                                                   class="form-control measurement-input"
                                                    value="<?= html_escape($detail[$column] ?? '') ?>">
                                         </td>
 
                                         <?php if ($column === 'time_12_1') { ?>
 
-                                            <td class="lunch-cell">
+                                            <td class="lunch-cell break-cell">
                                                 LUNCH<br>BREAK
                                             </td>
 
@@ -468,6 +466,50 @@ for ($i = count($details); $i < 12; $i++) {
                             </tbody>
 
                         </table>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- INSPECTION DETAILS -->
+
+            <div class="idr-section">
+
+                <div class="idr-section-title">
+                    <i class="fa fa-check-square-o"></i>
+                    Inspection Details
+                </div>
+
+                <div class="idr-section-body">
+
+                    <div class="row">
+
+                        <!-- INSPECTED BY -->
+                        <div class="col-md-6 col-sm-6">
+                            <div class="form-group">
+                                <label>Inspected By</label>
+
+                                <input type="text"
+                                       name="inspected_by"
+                                       class="form-control"
+                                       value="<?= html_escape($report['inspected_by'] ?? '') ?>"
+                                       placeholder="Enter inspected by">
+                            </div>
+                        </div>
+
+                        <!-- OPERATOR SIGN -->
+                        <div class="col-md-6 col-sm-6">
+                            <div class="form-group">
+                                <label>Operator Sign</label>
+
+                                <input type="text"
+                                       name="operator_sign"
+                                       class="form-control"
+                                       value="<?= html_escape($report['operator_sign'] ?? '') ?>"
+                                       placeholder="Enter operator sign">
+                            </div>
+                        </div>
 
                     </div>
 
@@ -510,6 +552,69 @@ for ($i = count($details); $i < 12; $i++) {
 
 <script>
 $(document).ready(function () {
+
+    // Shift-wise timing configuration. Same 12 database columns are reused.
+    var shift1Times = [
+        '8:00 AM - 9:00 AM',
+        '9:00 AM - 10:00 AM',
+        '10:00 AM - 11:00 AM',
+        '11:00 AM - 12:00 PM',
+        '12:00 PM - 1:00 PM',
+        '1:30 PM - 2:30 PM',
+        '2:30 PM - 3:30 PM',
+        '3:30 PM - 4:30 PM',
+        '4:30 PM - 5:30 PM',
+        '5:30 PM - 6:30 PM',
+        '6:30 PM - 7:30 PM',
+        '7:30 PM - 8:30 PM'
+    ];
+
+    var shift2Times = [
+        '3:30 PM - 4:30 PM',
+        '4:30 PM - 5:30 PM',
+        '5:30 PM - 6:30 PM',
+        '6:30 PM - 7:30 PM',
+        '7:30 PM - 8:30 PM',
+        '9:00 PM - 10:00 PM',
+        '10:00 PM - 11:00 PM',
+        '11:00 PM - 12:00 AM'
+    ];
+
+    function changeShiftTiming(clearUnused) {
+        var shift = $('#shift').val();
+        var times = shift === 'Shift 2' ? shift2Times : shift1Times;
+        var visibleCount = shift === 'Shift 2' ? 8 : 12;
+
+        $('.time-heading, .time-cell').each(function () {
+            var slot = parseInt($(this).attr('data-slot'), 10);
+            if (slot <= visibleCount) {
+                $(this).show();
+                if ($(this).hasClass('time-heading')) {
+                    $(this).text(times[slot - 1] || '');
+                }
+            } else {
+                $(this).hide();
+                if (clearUnused) {
+                    $(this).find('input').val('');
+                }
+            }
+        });
+
+        if (shift === 'Shift 2') {
+            $('.break-heading').html('8:30 PM - 9:00 PM<br>DINNER BREAK');
+            $('.break-cell').html('DINNER<br>BREAK');
+        } else {
+            $('.break-heading').html('1:00 PM - 1:30 PM<br>LUNCH BREAK');
+            $('.break-cell').html('LUNCH<br>BREAK');
+        }
+    }
+
+    $('#shift').on('change', function () {
+        changeShiftTiming(true);
+    });
+
+    // Correct timing is also applied when opening an existing report.
+    changeShiftTiming(false);
 
     // Setup select karte hi Parameter Master se parameters load honge.
     $('#parameter_id').on('change', function () {
