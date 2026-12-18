@@ -813,7 +813,7 @@ $route['editInprocessDimensionalReport/(:num)/(:num)'] ='Admin/editInprocessDime
 
 //$route['saveInprocessDimensionalReport'] ='Admin/saveInprocessDimensionalReport';
 
-
+$route['getSetupParameters'] = 'Admin/getSetupParameters';
 /* End of file routes.php */
 /* Location: ./application/config/routes.php */
 

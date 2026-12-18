@@ -36928,6 +36928,36 @@ public function saveInprocessDimensionalReport()
 }
 
 
+public function getSetupParameters()
+{
+    $setup_id = (int)$this->input->post('parameter_id');
+
+    if (empty($setup_id)) {
+        echo json_encode(array(
+            'status' => false,
+            'message' => 'Please select setup.'
+        ));
+        return;
+    }
+
+    $parameters = $this->admin_model->getSetupParameters($setup_id);
+
+    if (!empty($parameters)) {
+
+        echo json_encode(array(
+            'status' => true,
+            'parameters' => $parameters
+        ));
+
+    } else {
+
+        echo json_encode(array(
+            'status' => false,
+            'message' => 'No parameters found for this setup.'
+        ));
+    }
+}
+
 
 
 }

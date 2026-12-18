@@ -225,7 +225,7 @@ for ($i = count($details); $i < 12; $i++) {
                             <div class="form-group">
                                 <label>3. Operation</label>
 
-                                <select name="parameter_id" class="form-control">
+                                <select name="parameter_id" id="parameter_id" class="form-control">
 
                                     <option value="">Select Operation</option>
 
@@ -437,7 +437,8 @@ for ($i = count($details); $i < 12; $i++) {
                                     <td>
                                         <input type="text"
                                                name="details[<?= $i ?>][parameter]"
-                                               class="form-control parameter-input"
+                                               class="form-control parameter-input setup-parameter"
+                                               data-row="<?= $i ?>"
                                                value="<?= html_escape($detail['parameter'] ?? '') ?>">
                                     </td>
 
@@ -509,6 +510,79 @@ for ($i = count($details); $i < 12; $i++) {
 
 <script>
 $(document).ready(function () {
+
+    // Setup select karte hi Parameter Master se parameters load honge.
+    $('#parameter_id').on('change', function () {
+
+        var setupId = $(this).val();
+
+        if (!setupId) {
+            $('.setup-parameter').val('');
+            return;
+        }
+
+        $.ajax({
+            url: "<?= ADMIN_PATH ?>getSetupParameters",
+            type: "POST",
+            data: {
+                parameter_id: setupId
+            },
+            dataType: "json",
+
+            beforeSend: function () {
+                $('.setup-parameter').prop('disabled', true).val('');
+            },
+
+            success: function (response) {
+
+                $('.setup-parameter').val('');
+
+                if (response.status && Array.isArray(response.parameters)) {
+
+                    $.each(response.parameters, function (index, item) {
+
+                        if (index < 12) {
+                            var parameterName = item.parameter_name || item.parameter || '';
+
+                            $('.setup-parameter[data-row="' + index + '"]')
+                                .val(parameterName);
+                        }
+
+                    });
+
+                    if (response.parameters.length === 0) {
+                        Swal.fire(
+                            'No Parameters Found',
+                            'No parameters are configured for this setup.',
+                            'warning'
+                        );
+                    }
+
+                } else {
+                    Swal.fire(
+                        'No Parameters Found',
+                        response.message || 'No parameters are configured for this setup.',
+                        'warning'
+                    );
+                }
+            },
+
+            error: function (xhr) {
+                console.log(xhr.responseText);
+
+                Swal.fire(
+                    'Error!',
+                    'Unable to load setup parameters.',
+                    'error'
+                );
+            },
+
+            complete: function () {
+                $('.setup-parameter').prop('disabled', false);
+            }
+        });
+
+    });
 
     $('#dimensionalReportForm').on('submit', function (e) {
 

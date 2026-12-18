@@ -31032,6 +31032,60 @@ public function saveInprocessDimensionalReportDetails($report_id, $rows)
 }
 
 
+// public function getSetupParameters($setup_id)
+// {
+//     $this->db->select('*');
+//     $this->db->from('tbl_parameter');
+//     $this->db->where('parameter_id', (int)$setup_id);
+//     $this->db->where('status', 1);
+//     $this->db->order_by('parameter_id', 'ASC');
+
+//     return $this->db->get()->result_array();
+// }
+
+
+public function getSetupParameters($setup_id)
+{
+    $this->db->select('
+        parameter_1,
+        parameter_2,
+        parameter_3,
+        parameter_4,
+        parameter_5,
+        parameter_6,
+        parameter_7,
+        parameter_8,
+        parameter_9,
+        parameter_10,
+        parameter_11,
+        parameter_12
+    ');
+
+    $this->db->from('tbl_parameter');
+    $this->db->where('parameter_id', (int)$setup_id);
+    $this->db->where('status', 1);
+
+    $row = $this->db->get()->row_array();
+
+    $parameters = array();
+
+    if (!empty($row)) {
+        for ($i = 1; $i <= 12; $i++) {
+
+            $value = trim($row['parameter_' . $i] ?? '');
+
+            if ($value !== '') {
+                $parameters[] = array(
+                    'parameter_name' => $value
+                );
+            }
+        }
+    }
+
+    return $parameters;
+}
+
+
 
 
 
