@@ -7,15 +7,18 @@ $isEdit = ($reportId > 0);
 $details = !empty($details) ? $details : array();
 
 $timeColumns = array(
-    'time_7_8'     => '7:00 - 8:00',
-    'time_8_9'     => '8:00 - 9:00',
-    'time_9_10'    => '9:00 - 10:00',
-    'time_10_11'   => '10:00 - 11:00',
-    'time_11_12'   => '11:00 - 12:00',
-    'time_12_1'    => '12:00 - 1:00',
-    'time_1_130'   => '1:00 - 1:30',
-    'time_130_230' => '1:30 - 2:30',
-    'time_230_330' => '2:30 - 3:30'
+    'time_8_9'     => '8:00 AM - 9:00 AM',
+    'time_9_10'    => '9:00 AM - 10:00 AM',
+    'time_10_11'   => '10:00 AM - 11:00 AM',
+    'time_11_12'   => '11:00 AM - 12:00 PM',
+    'time_12_1'    => '12:00 PM - 1:00 PM',
+    'time_130_230' => '1:30 PM - 2:30 PM',
+    'time_230_330' => '2:30 PM - 3:30 PM',
+    'time_330_430' => '3:30 PM - 4:30 PM',
+    'time_430_530' => '4:30 PM - 5:30 PM',
+    'time_530_630' => '5:30 PM - 6:30 PM',
+    'time_630_730' => '6:30 PM - 7:30 PM',
+    'time_730_830' => '7:30 PM - 8:30 PM'
 );
 
 for ($i = count($details); $i < 12; $i++) {
@@ -27,6 +30,7 @@ for ($i = count($details); $i < 12; $i++) {
 .idr-wrapper {
     padding: 15px;
 }
+
 .idr-title {
     text-align: center;
     font-size: 24px;
@@ -37,6 +41,7 @@ for ($i = count($details); $i < 12; $i++) {
     margin-bottom: 20px;
     background: #f5f7fa;
 }
+
 .idr-section {
     background: #fff;
     border: 1px solid #d5dce5;
@@ -44,6 +49,7 @@ for ($i = count($details); $i < 12; $i++) {
     margin-bottom: 20px;
     box-shadow: 0 2px 5px rgba(0,0,0,.05);
 }
+
 .idr-section-title {
     background: #eaf2f8;
     padding: 12px 15px;
@@ -51,54 +57,86 @@ for ($i = count($details); $i < 12; $i++) {
     font-weight: 700;
     border-bottom: 1px solid #d5dce5;
 }
+
 .idr-section-body {
     padding: 20px;
 }
+
 .idr-form label {
     font-weight: 600;
     margin-bottom: 6px;
     color: #333;
 }
+
 .idr-form .form-group {
     margin-bottom: 18px;
 }
+
 .idr-form .form-control {
     height: 38px;
     border-radius: 4px;
 }
+
+.idr-table {
+    min-width: 1500px;
+}
+
 .idr-table th {
     background: #eaf2f8;
     text-align: center;
     vertical-align: middle !important;
     white-space: nowrap;
+    padding: 10px !important;
 }
+
 .idr-table td {
     vertical-align: middle !important;
     padding: 5px !important;
 }
+
 .idr-table input {
     min-width: 85px;
     text-align: center;
 }
+
 .idr-table .parameter-input {
     min-width: 160px;
     text-align: left;
 }
+
+.idr-table .lunch-header,
+.idr-table .lunch-cell {
+    background: #fff0c2 !important;
+    color: #8a5700;
+    font-weight: 700;
+    text-align: center;
+    min-width: 110px;
+    white-space: normal;
+}
+
+.idr-table .lunch-cell {
+    font-size: 12px;
+}
+
 .idr-actions {
     padding: 15px;
     background: #f9fafb;
     border-top: 1px solid #ddd;
 }
+
 .idr-required {
     color: #dd4b39;
 }
+
 @media(max-width:767px) {
     .idr-wrapper {
         padding: 5px;
     }
+
     .idr-section-body {
         padding: 12px;
     }
+
     .idr-title {
         font-size: 18px;
     }
@@ -142,23 +180,29 @@ for ($i = count($details); $i < 12; $i++) {
                         <div class="col-md-3 col-sm-6">
                             <div class="form-group">
                                 <label>
-                                      Operator Name
+                                    Operator Name
                                     <span class="idr-required">*</span>
                                 </label>
 
                                 <select name="operator_id"
                                         class="form-control"
                                         required>
+
                                     <option value="">Select Operator</option>
 
                                     <?php if (!empty($operatorList)) {
                                         foreach ($operatorList as $operator) { ?>
+
                                             <option value="<?= $operator['operator_id'] ?>"
                                                 <?= (($report['operator_id'] ?? '') == $operator['operator_id']) ? 'selected' : '' ?>>
+
                                                 <?= html_escape($operator['operator_name']) ?>
+
                                             </option>
+
                                     <?php }
                                     } ?>
+
                                 </select>
                             </div>
                         </div>
@@ -177,11 +221,12 @@ for ($i = count($details); $i < 12; $i++) {
                         </div>
 
                         <!-- OPERATION -->
-                       <div class="col-md-3 col-sm-6">
+                        <div class="col-md-3 col-sm-6">
                             <div class="form-group">
                                 <label>3. Operation</label>
 
                                 <select name="parameter_id" class="form-control">
+
                                     <option value="">Select Operation</option>
 
                                     <?php if (!empty($operationList)) {
@@ -189,11 +234,14 @@ for ($i = count($details); $i < 12; $i++) {
 
                                             <option value="<?= $operation['parameter_id'] ?>"
                                                 <?= (($report['parameter_id'] ?? '') == $operation['parameter_id']) ? 'selected' : '' ?>>
+
                                                 <?= html_escape($operation['setup_name']) ?>
+
                                             </option>
 
                                     <?php }
                                     } ?>
+
                                 </select>
                             </div>
                         </div>
@@ -204,16 +252,22 @@ for ($i = count($details); $i < 12; $i++) {
                                 <label>Machine No.</label>
 
                                 <select name="machine_id" class="form-control">
+
                                     <option value="">Select Machine</option>
 
                                     <?php if (!empty($machinmasterList)) {
                                         foreach ($machinmasterList as $machine) { ?>
+
                                             <option value="<?= $machine['machine_id'] ?>"
                                                 <?= (($report['machine_id'] ?? '') == $machine['machine_id']) ? 'selected' : '' ?>>
+
                                                 <?= html_escape($machine['machine_no']) ?>
+
                                             </option>
+
                                     <?php }
                                     } ?>
+
                                 </select>
                             </div>
                         </div>
@@ -257,7 +311,6 @@ for ($i = count($details); $i < 12; $i++) {
                                        class="form-control"
                                        value="<?= html_escape($report['fg'] ?? $cncData['part_description'] ?? '') ?>"
                                        placeholder="Enter F.G">
-
                             </div>
                         </div>
 
@@ -271,7 +324,9 @@ for ($i = count($details); $i < 12; $i++) {
                                        class="form-control"
                                        value="<?= html_escape($report['material_grade'] ?? $cncData['material_grade'] ?? '') ?>">
 
-                                <small class="text-muted">Raw Material / Profile 2 points</small>
+                                <small class="text-muted">
+                                    Raw Material / Profile 2 points
+                                </small>
                             </div>
                         </div>
 
@@ -285,6 +340,7 @@ for ($i = count($details); $i < 12; $i++) {
                                 <label>Shift</label>
 
                                 <select name="shift" class="form-control">
+
                                     <option value="">Select Shift</option>
 
                                     <option value="Shift 1"
@@ -296,6 +352,7 @@ for ($i = count($details); $i < 12; $i++) {
                                         <?= (($report['shift'] ?? '') == 'Shift 2') ? 'selected' : '' ?>>
                                         Shift 2
                                     </option>
+
                                 </select>
                             </div>
                         </div>
@@ -338,11 +395,24 @@ for ($i = count($details); $i < 12; $i++) {
 
                             <thead>
                                 <tr>
+
                                     <th width="60">Sr. No.</th>
                                     <th>Parameter</th>
 
-                                    <?php foreach ($timeColumns as $label) { ?>
+                                    <?php foreach ($timeColumns as $column => $label) { ?>
+
                                         <th><?= $label ?></th>
+
+                                        <?php if ($column === 'time_12_1') { ?>
+
+                                            <th class="lunch-header">
+                                                1:00 PM - 1:30 PM
+                                                <br>
+                                                LUNCH BREAK
+                                            </th>
+
+                                        <?php } ?>
+
                                     <?php } ?>
 
                                 </tr>
@@ -380,6 +450,14 @@ for ($i = count($details); $i < 12; $i++) {
                                                    value="<?= html_escape($detail[$column] ?? '') ?>">
                                         </td>
 
+                                        <?php if ($column === 'time_12_1') { ?>
+
+                                            <td class="lunch-cell">
+                                                LUNCH<br>BREAK
+                                            </td>
+
+                                        <?php } ?>
+
                                     <?php } ?>
 
                                 </tr>
@@ -404,14 +482,18 @@ for ($i = count($details); $i < 12; $i++) {
                     <button type="submit"
                             id="saveReportBtn"
                             class="btn btn-success">
+
                         <i class="fa fa-save"></i>
                         <?= $isEdit ? 'Update Report' : 'Save Report' ?>
+
                     </button>
 
                     <a href="<?= ADMIN_PATH ?>inprocessdaimensionalreport/<?= $cncId ?>"
                        class="btn btn-default">
+
                         <i class="fa fa-arrow-left"></i>
                         Back
+
                     </a>
 
                 </div>
@@ -441,13 +523,16 @@ $(document).ready(function () {
         }
 
         $.ajax({
+
             url: "<?= ADMIN_PATH ?>saveInprocessDimensionalReport",
             type: "POST",
             data: form.serialize(),
             dataType: "json",
 
             beforeSend: function () {
+
                 saveBtn.prop('disabled', true);
+
                 saveBtn.html(
                     '<i class="fa fa-spinner fa-spin"></i> Saving...'
                 );
@@ -462,7 +547,9 @@ $(document).ready(function () {
                         text: response.message,
                         icon: 'success'
                     }).then(function () {
+
                         window.location.href = response.redirect;
+
                     });
 
                 } else {
@@ -474,6 +561,7 @@ $(document).ready(function () {
                     );
 
                     saveBtn.prop('disabled', false);
+
                     saveBtn.html(
                         '<?= $isEdit ? 'Update Report' : 'Save Report' ?>'
                     );
@@ -491,10 +579,12 @@ $(document).ready(function () {
                 );
 
                 saveBtn.prop('disabled', false);
+
                 saveBtn.html(
                     '<?= $isEdit ? 'Update Report' : 'Save Report' ?>'
                 );
             }
+
         });
 
         return false;
