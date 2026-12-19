@@ -36694,6 +36694,9 @@ public function editInprocessDimensionalReport($id, $cnc_id)
 
     $data['operatorList'] = $this->admin_model->getOperatorList();
 
+    $data['operationList'] = $this->admin_model->operationList($data['cncData']['fin_id']);
+    $data['machinmasterList'] = $this->admin_model->machinmasterList();
+
     $data['details'] =
         $this->admin_model->getInprocessDimensionalReportDetails($id);
 
@@ -36989,19 +36992,20 @@ public function saveInprocessDimensionalReport()
     }
 
     $reportData = array(
-        'cnc_id'         => $cnc_id,
-        'operator_id'    => $operator_id,
-        'machine_id'     => (int)$this->input->post('machine_id'),
-        'parameter_id'   => (int)$this->input->post('parameter_id'),
-        'job_no'         => $this->input->post('job_no', TRUE),
-        'document_no'    => $this->input->post('document_no', TRUE),
-        'part_no'        => $this->input->post('part_no', TRUE),
-        'fg'             => $this->input->post('fg', TRUE),
-        'material_grade' => $this->input->post('material_grade', TRUE),
-        'shift'          => $this->input->post('shift', TRUE),
-        'report_date'    => $this->input->post('report_date', TRUE),
-        'inspected_by'   => $this->input->post('inspected_by', TRUE),
-        'operator_sign'  => $this->input->post('operator_sign', TRUE)
+        'cnc_id'       => (int)$this->input->post('cnc_id'),
+        'operator_id'  => (int)$this->input->post('operator_id'),
+        'parameter_id' => (int)$this->input->post('parameter_id'),
+        'machine_id'   => (int)$this->input->post('machine_id'),
+
+        'job_no'       => $this->input->post('job_no'),
+        'document_no'  => $this->input->post('document_no'),
+        'part_no'      => $this->input->post('part_no'),
+        'fg'           => $this->input->post('fg'),
+        'material_grade' => $this->input->post('material_grade'),
+        'shift'        => $this->input->post('shift'),
+        'report_date'  => $this->input->post('report_date'),
+        'inspected_by' => $this->input->post('inspected_by'),
+        'operator_sign'=> $this->input->post('operator_sign')
     );
 
     $details = $this->input->post('details');

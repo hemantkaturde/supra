@@ -224,7 +224,7 @@ for ($i = count($details); $i < 12; $i++) {
                         <!-- OPERATION -->
                         <div class="col-md-3 col-sm-6">
                             <div class="form-group">
-                                <label>3. Operation</label>
+                                <label> Operation</label>
 
                                 <select name="parameter_id" id="parameter_id" class="form-control">
 
