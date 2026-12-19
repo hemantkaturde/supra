@@ -31046,20 +31046,7 @@ public function getCNCJobDetails($cnc_id)
 
 public function getSetupParameters($setup_id)
 {
-    $this->db->select('
-        parameter_1,
-        parameter_2,
-        parameter_3,
-        parameter_4,
-        parameter_5,
-        parameter_6,
-        parameter_7,
-        parameter_8,
-        parameter_9,
-        parameter_10,
-        parameter_11,
-        parameter_12
-    ');
+    $this->db->select('parameter_1,parameter_2,parameter_3,parameter_4,parameter_5,parameter_6,parameter_7,parameter_8,parameter_9,parameter_10,parameter_11,parameter_12');
 
     $this->db->from('tbl_parameter');
     $this->db->where('parameter_id', (int)$setup_id);
@@ -31091,19 +31078,7 @@ public function getSetupParameters($setup_id)
 
 public function getInprocessDimensionalReportList($cnc_id, $search = '')
 {
-   $this->db->select('
-    r.id,
-    r.cnc_id,
-    r.report_date,
-    r.job_no,
-    r.part_no,
-    r.operator_id,
-    r.document_no,
-    r.machine_id,
-    r.parameter_id,
-    r.shift,
-    o.operator_name
-');
+    $this->db->select('r.id,r.cnc_id,r.report_date,r.job_no,r.part_no,r.operator_id,r.document_no,r.machine_id,r.parameter_id,r.shift,o.operator_name');
     $this->db->from('tbl_cnc_inprocess_daimensional_report r');
     $this->db->join(
         'tbl_operator o',
