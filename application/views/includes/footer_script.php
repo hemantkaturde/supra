@@ -36378,6 +36378,49 @@ $(document).ready(function() {
 
     });
 
+	
+
+	$(document).on('change','#part_number_id',function(e){  
+			e.preventDefault();
+			
+			//$(".loader_ajax").show();
+			var part_number_id = $('#part_number_id').val();
+			var vendor_id = $('#vendor_id').val();
+			
+			$.ajax({
+				url : "<?php echo ADMIN_PATH;?>admin/getfinishedgoodspartdetailsforcncdata",
+				type: "POST",
+				data : {'part_number_id' : part_number_id,'vendor_id':vendor_id},
+				success: function(data, textStatus, jqXHR)
+				{
+					$(".loader_ajax").hide();
+					if(data == "failure")
+					{
+						$('#part_description').value('');
+						$('#material_grade').value('');
+						$('#vendor_po_qty').value('');
+					}
+					else
+					{
+						var data_row_material = jQuery.parseJSON( data );
+						$('#part_description').val(data_row_material.name);
+						$('#material_grade').val('');
+						$('#vendor_po_qty').val(data_row_material.order_oty);
+					}
+				},
+				error: function (jqXHR, textStatus, errorThrown)
+				{
+					$('#part_description').html();
+					$('#material_grade').html();
+                    $('#vendor_po_qty').html();
+					
+					//$(".loader_ajax").hide();
+				}
+			});
+			return false;
+		});
+
+
 
     // =====================================
     // ADD CNC MASTER
@@ -36646,69 +36689,69 @@ $(document).ready(function() {
 
 
 	// =====================================
-// SAVE JOB NUMBER WISE INSERT DETAILS
-// =====================================
+	// SAVE JOB NUMBER WISE INSERT DETAILS
+	// =====================================
 
-$('#saveInsertDetails').click(function(e) {
+	$('#saveInsertDetails').click(function(e) {
 
-    e.preventDefault();
+		e.preventDefault();
 
-    var formData = new FormData($('#insertDetailsForm')[0]);
+		var formData = new FormData($('#insertDetailsForm')[0]);
 
-    $(".loader_ajax").show();
+		$(".loader_ajax").show();
 
-    $.ajax({
+		$.ajax({
 
-        url: "<?php echo base_url(); ?>saveJobNumberWiseInsertDetails",
+			url: "<?php echo base_url(); ?>saveJobNumberWiseInsertDetails",
 
-        type: "POST",
+			type: "POST",
 
-        data: formData,
+			data: formData,
 
-        cache: false,
-        contentType: false,
-        processData: false,
+			cache: false,
+			contentType: false,
+			processData: false,
 
-        dataType: "json",
+			dataType: "json",
 
-        success: function(response) {
+			success: function(response) {
 
-            $(".loader_ajax").hide();
+				$(".loader_ajax").hide();
 
-            if (response.status == 'success') {
+				if (response.status == 'success') {
 
-                swal({
-                    title: "Success",
-                    text: response.message,
-                    icon: "success",
-                    button: "Ok"
-                }, function() {
-                    location.reload();
-                });
+					swal({
+						title: "Success",
+						text: response.message,
+						icon: "success",
+						button: "Ok"
+					}, function() {
+						location.reload();
+					});
 
-            } else {
+				} else {
 
-                swal("Error", response.message, "error");
+					swal("Error", response.message, "error");
 
-            }
+				}
 
-        },
+			},
 
-        error: function(xhr) {
+			error: function(xhr) {
 
-            $(".loader_ajax").hide();
+				$(".loader_ajax").hide();
 
-            console.log(xhr.responseText);
+				console.log(xhr.responseText);
 
-            swal("Error", "Something went wrong!", "error");
+				swal("Error", "Something went wrong!", "error");
 
-        }
+			}
 
-    });
+		});
 
-});
+	});
 
-});
+	});
 
 </script>
 

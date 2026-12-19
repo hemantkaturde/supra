@@ -139,11 +139,18 @@
                                     <div class="form-group">
                                         <label>Part Description</label>
 
-                                        <textarea name="part_description"
+                                        <!-- <textarea name="part_description"
                                             id="part_description"
                                             class="form-control"
                                             rows="3"
-                                            placeholder="Enter Part Description"></textarea>
+                                            placeholder="Enter Part Description"></textarea> -->
+
+                                        <input type="text"
+                                            name="part_description"
+                                            id="part_description"
+                                            class="form-control"
+                                            placeholder="Enter Part Description">
+
 
                                         <span class="part_description_error text-danger"></span>
                                     </div>

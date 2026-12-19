@@ -37190,6 +37190,24 @@ public function deleteInprocessDimensionalReport()
 }
 
 
+  public function getfinishedgoodspartdetailsforcncdata(){
+
+        if($this->input->post('part_number_id')) {
+            $getPartNameBypartid = $this->admin_model->getfinishedgoodspartdetailsforcncdata($this->input->post('part_number_id'),$this->input->post('vendor_id'));
+
+            if($getPartNameBypartid){
+                $content = $getPartNameBypartid[0];
+                echo json_encode($content);
+
+            }else{
+                echo 'failure';
+            }
+           
+        } else {
+            echo 'failure';
+        }
+    }
+
 
 
 }

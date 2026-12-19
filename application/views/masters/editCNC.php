@@ -167,11 +167,19 @@
                                     <div class="form-group">
                                         <label>Part Description</label>
 
-                                        <textarea name="part_description"
+                                        <!-- <textarea name="part_description"
                                             id="part_description"
                                             class="form-control"
                                             rows="3"
-                                            placeholder="Enter Part Description"><?php echo htmlspecialchars($cncData['part_description'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
+                                            placeholder="Enter Part Description"><?php echo htmlspecialchars($cncData['part_description'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea> -->
+
+
+                                        <input type="text"
+                                            name="part_description"
+                                            id="part_description"
+                                            class="form-control"
+                                            value="<?php echo htmlspecialchars($cncData['part_description'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+                                            placeholder="Enter Part Description">
 
                                         <span class="part_description_error text-danger"></span>
                                     </div>

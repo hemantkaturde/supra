@@ -30633,17 +30633,17 @@ public function getCNCData($params)
         ";
 
         $row['action'] .= '
-            <a href="'.ADMIN_PATH.'jobNumberWiseInsertDetails/'.$cnc_id.'"
+            <a href="'.ADMIN_PATH.'jobNumberWiseInsertDetails/'.$cnc_id.'" target="_blank"
                 title="Job Number Wise Insert Details">
-                <i style="font-size: x-large; cursor: pointer;" class="fa fa-plus-circle"></i>
+                <i style="font-size: x-large; cursor: pointer;" class="fa fa-plus-circle">J</i>
                 </a>&nbsp;&nbsp
         ';
 
 
         $row['action'] .= '
-            <a href="'.ADMIN_PATH.'inprocessdaimensionalreport/'.$cnc_id.'"
+            <a href="'.ADMIN_PATH.'inprocessdaimensionalreport/'.$cnc_id.'" target="_blank"
                 title="Inprocess Daimensional Report">
-                <i style="font-size: x-large; cursor: pointer;" class="fa fa-plus-circle"></i>
+                <i style="font-size: x-large; cursor: pointer;" class="fa fa-plus-circle">I</i>
                 </a>
         ';
 
@@ -31208,6 +31208,22 @@ public function saveInprocessDimensionalReportDetails($report_id, $rows)
 }
 
 
+
+   public function getfinishedgoodspartdetailsforcncdata($part_number,$vendor_id){
+        $this->db->select(TBL_VENDOR_PO_MASTER_ITEM.'.order_oty,'.TBL_FINISHED_GOODS.'.name');
+        //$this->db->join(TBL_RAWMATERIAL, TBL_RAWMATERIAL.'.part_number = '.TBL_FINISHED_GOODS.'.part_number');
+        $this->db->join(TBL_FINISHED_GOODS, TBL_FINISHED_GOODS.'.fin_id = '.TBL_VENDOR_PO_MASTER_ITEM.'.part_number_id');
+        $this->db->join(TBL_VENDOR_PO_MASTER, TBL_VENDOR_PO_MASTER.'.id = '.TBL_VENDOR_PO_MASTER_ITEM.'.vendor_po_id');
+        //$this->db->where(TBL_FINISHED_GOODS.'.status',1);
+        //$this->db->where(TBL_FINISHED_GOODS.'.fin_id',$part_number);
+        //$this->db->where(TBL_RAWMATERIAL.'.raw_id',$part_number);
+        
+        
+        $query = $this->db->get(TBL_VENDOR_PO_MASTER_ITEM);
+        $data = $query->result_array();
+        return $data;
+
+    }
 
 
 
