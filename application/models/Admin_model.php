@@ -30878,7 +30878,7 @@ public function machinmasterList()
     return $this->db
         ->select('machine_id, machine_no')
         ->from('tbl_machine')
-        ->order_by('machine_id', 'DESC')
+        ->order_by('machine_id', 'ASC')
         ->get()
         ->result_array();
 }
