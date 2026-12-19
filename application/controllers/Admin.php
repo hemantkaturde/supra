@@ -36708,224 +36708,224 @@ public function editInprocessDimensionalReport($id, $cnc_id)
 }
 
 
-public function deleteInprocessDimensionalReport()
-{
-    $id = (int)$this->input->post('id');
-    $cnc_id = (int)$this->input->post('cnc_id');
+// public function deleteInprocessDimensionalReport()
+// {
+//     $id = (int)$this->input->post('id');
+//     $cnc_id = (int)$this->input->post('cnc_id');
 
-    $report = $this->admin_model->getInprocessDimensionalReport($id, $cnc_id);
+//     $report = $this->admin_model->getInprocessDimensionalReport($id, $cnc_id);
 
-    if (empty($report)) {
-        echo json_encode(array(
-            'status' => false,
-            'message' => 'Report not found.'
-        ));
-        return;
-    }
+//     if (empty($report)) {
+//         echo json_encode(array(
+//             'status' => false,
+//             'message' => 'Report not found.'
+//         ));
+//         return;
+//     }
 
-    $this->db->trans_begin();
+//     $this->db->trans_begin();
 
-    $this->db->where('report_id', $id);
-    $this->db->delete('tbl_cnc_inprocess_daimensional_report_details');
+//     $this->db->where('report_id', $id);
+//     $this->db->delete('tbl_cnc_inprocess_daimensional_report_details');
 
-    $this->db->where('id', $id);
-    $this->db->where('cnc_id', $cnc_id);
-    $this->db->update(
-        'tbl_cnc_inprocess_daimensional_report',
-        array(
-            'status' => 0,
-            'updatedBy' => $this->session->userdata('userId'),
-            'updatedDtm' => date('Y-m-d H:i:s')
-        )
-    );
+//     $this->db->where('id', $id);
+//     $this->db->where('cnc_id', $cnc_id);
+//     $this->db->update(
+//         'tbl_cnc_inprocess_daimensional_report',
+//         array(
+//             'status' => 0,
+//             'updatedBy' => $this->session->userdata('userId'),
+//             'updatedDtm' => date('Y-m-d H:i:s')
+//         )
+//     );
 
-    if ($this->db->trans_status() === FALSE) {
-        $this->db->trans_rollback();
+//     if ($this->db->trans_status() === FALSE) {
+//         $this->db->trans_rollback();
 
-        echo json_encode(array(
-            'status' => false,
-            'message' => 'Unable to delete report.'
-        ));
-    } else {
-        $this->db->trans_commit();
+//         echo json_encode(array(
+//             'status' => false,
+//             'message' => 'Unable to delete report.'
+//         ));
+//     } else {
+//         $this->db->trans_commit();
 
-        echo json_encode(array(
-            'status' => true,
-            'message' => 'Report deleted successfully.'
-        ));
-    }
-}
+//         echo json_encode(array(
+//             'status' => true,
+//             'message' => 'Report deleted successfully.'
+//         ));
+//     }
+// }
 
 
-public function fetchInprocessDimensionalReport()
-{
-    $cnc_id = (int)$this->input->post('cnc_id');
-    $search = trim($this->input->post('search'));
+// public function fetchInprocessDimensionalReport()
+// {
+//     $cnc_id = (int)$this->input->post('cnc_id');
+//     $search = trim($this->input->post('search'));
 
-    $data = $this->admin_model
-                 ->getInprocessDimensionalReportList($cnc_id, $search);
+//     $data = $this->admin_model
+//                  ->getInprocessDimensionalReportList($cnc_id, $search);
 
-    foreach ($data as &$row) {
-        if (!empty($row['report_date'])) {
-            $row['report_date'] = date(
-                'd-m-Y',
-                strtotime($row['report_date'])
-            );
-        }
-    }
+//     foreach ($data as &$row) {
+//         if (!empty($row['report_date'])) {
+//             $row['report_date'] = date(
+//                 'd-m-Y',
+//                 strtotime($row['report_date'])
+//             );
+//         }
+//     }
 
-    echo json_encode(array(
-        'status' => true,
-        'data' => $data
-    ));
-}
+//     echo json_encode(array(
+//         'status' => true,
+//         'data' => $data
+//     ));
+// }
 
     
 
 
-public function saveInprocessDimensionalReport()
-{
-    $cnc_id = (int)$this->input->post('cnc_id');
-    $report_id = (int)$this->input->post('report_id');
+// public function saveInprocessDimensionalReport()
+// {
+//     $cnc_id = (int)$this->input->post('cnc_id');
+//     $report_id = (int)$this->input->post('report_id');
 
-    $operator_id = (int)$this->input->post('operator_id');
-    $details = $this->input->post('details');
+//     $operator_id = (int)$this->input->post('operator_id');
+//     $details = $this->input->post('details');
 
-    // Required validation
-    if ($cnc_id <= 0 || $operator_id <= 0) {
-        echo json_encode(array(
-            'status' => false,
-            'message' => 'Please select valid CNC Job and Operator.'
-        ));
-        return;
-    }
+//     // Required validation
+//     if ($cnc_id <= 0 || $operator_id <= 0) {
+//         echo json_encode(array(
+//             'status' => false,
+//             'message' => 'Please select valid CNC Job and Operator.'
+//         ));
+//         return;
+//     }
 
-    // Verify CNC Job
-    $cncData = $this->admin_model->getCNCJobDetails($cnc_id);
+//     // Verify CNC Job
+//     $cncData = $this->admin_model->getCNCJobDetails($cnc_id);
 
-    if (empty($cncData)) {
-        echo json_encode(array(
-            'status' => false,
-            'message' => 'CNC Job not found.'
-        ));
-        return;
-    }
+//     if (empty($cncData)) {
+//         echo json_encode(array(
+//             'status' => false,
+//             'message' => 'CNC Job not found.'
+//         ));
+//         return;
+//     }
 
-    // Verify Operator
-    $operator = $this->db
-        ->where('operator_id', $operator_id)
-        ->get('tbl_operator')
-        ->row_array();
+//     // Verify Operator
+//     $operator = $this->db
+//         ->where('operator_id', $operator_id)
+//         ->get('tbl_operator')
+//         ->row_array();
 
-    if (empty($operator)) {
-        echo json_encode(array(
-            'status' => false,
-            'message' => 'Invalid Operator selected.'
-        ));
-        return;
-    }
+//     if (empty($operator)) {
+//         echo json_encode(array(
+//             'status' => false,
+//             'message' => 'Invalid Operator selected.'
+//         ));
+//         return;
+//     }
 
-    // Prepare main report data
-    $reportData = array(
-        'cnc_id'        => $cnc_id,
-        'operator_id'   => $operator_id,
-        'job_no'        => $this->input->post('job_no', TRUE),
-        'operation'     => $this->input->post('operation', TRUE),
-        'des_ss'        => $this->input->post('des_ss', TRUE),
-        'part_no'       => $this->input->post('part_no', TRUE),
-        'shift'         => $this->input->post('shift', TRUE),
-        'document_no'   => $this->input->post('document_no', TRUE),
-        'material_grade'=> $this->input->post('material_grade', TRUE),
-        'lot_qty'       => $this->input->post('lot_qty'),
-        'report_date'   => $this->input->post('report_date'),
-        'inspected_by'  => $this->input->post('inspected_by', TRUE),
-        'operator_sign' => $this->input->post('operator_sign', TRUE)
-    );
+//     // Prepare main report data
+//     $reportData = array(
+//         'cnc_id'        => $cnc_id,
+//         'operator_id'   => $operator_id,
+//         'job_no'        => $this->input->post('job_no', TRUE),
+//         'operation'     => $this->input->post('operation', TRUE),
+//         'des_ss'        => $this->input->post('des_ss', TRUE),
+//         'part_no'       => $this->input->post('part_no', TRUE),
+//         'shift'         => $this->input->post('shift', TRUE),
+//         'document_no'   => $this->input->post('document_no', TRUE),
+//         'material_grade'=> $this->input->post('material_grade', TRUE),
+//         'lot_qty'       => $this->input->post('lot_qty'),
+//         'report_date'   => $this->input->post('report_date'),
+//         'inspected_by'  => $this->input->post('inspected_by', TRUE),
+//         'operator_sign' => $this->input->post('operator_sign', TRUE)
+//     );
 
-    $userId = (int)$this->session->userdata('userId');
+//     $userId = (int)$this->session->userdata('userId');
 
-    $this->db->trans_begin();
+//     $this->db->trans_begin();
 
-    if ($report_id > 0) {
+//     if ($report_id > 0) {
 
-        // Verify report belongs to this CNC Job
-        $existingReport = $this->admin_model
-            ->getInprocessDimensionalReport($report_id, $cnc_id);
+//         // Verify report belongs to this CNC Job
+//         $existingReport = $this->admin_model
+//             ->getInprocessDimensionalReport($report_id, $cnc_id);
 
-        if (empty($existingReport)) {
-            $this->db->trans_rollback();
+//         if (empty($existingReport)) {
+//             $this->db->trans_rollback();
 
-            echo json_encode(array(
-                'status' => false,
-                'message' => 'Report not found.'
-            ));
-            return;
-        }
+//             echo json_encode(array(
+//                 'status' => false,
+//                 'message' => 'Report not found.'
+//             ));
+//             return;
+//         }
 
-        $reportData['updatedBy'] = $userId;
-        $reportData['updatedDtm'] = date('Y-m-d H:i:s');
+//         $reportData['updatedBy'] = $userId;
+//         $reportData['updatedDtm'] = date('Y-m-d H:i:s');
 
-        $this->admin_model->updateInprocessDimensionalReport(
-            $report_id,
-            $cnc_id,
-            $reportData
-        );
+//         $this->admin_model->updateInprocessDimensionalReport(
+//             $report_id,
+//             $cnc_id,
+//             $reportData
+//         );
 
-    } else {
+//     } else {
 
-        $reportData['createdBy'] = $userId;
-        $reportData['createdDtm'] = date('Y-m-d H:i:s');
-        $reportData['status'] = 1;
+//         $reportData['createdBy'] = $userId;
+//         $reportData['createdDtm'] = date('Y-m-d H:i:s');
+//         $reportData['status'] = 1;
 
-        $report_id = $this->admin_model
-            ->insertInprocessDimensionalReport($reportData);
+//         $report_id = $this->admin_model
+//             ->insertInprocessDimensionalReport($reportData);
 
-        if (!$report_id) {
-            $this->db->trans_rollback();
+//         if (!$report_id) {
+//             $this->db->trans_rollback();
 
-            echo json_encode(array(
-                'status' => false,
-                'message' => 'Unable to save report.'
-            ));
-            return;
-        }
-    }
+//             echo json_encode(array(
+//                 'status' => false,
+//                 'message' => 'Unable to save report.'
+//             ));
+//             return;
+//         }
+//     }
 
-    // Save dimensional detail rows
-    if (is_array($details)) {
-        $this->admin_model->saveInprocessDimensionalReportDetails(
-            $report_id,
-            $details
-        );
-    } else {
-        $this->db->where('report_id', $report_id);
-        $this->db->delete(
-            'tbl_cnc_inprocess_daimensional_report_details'
-        );
-    }
+//     // Save dimensional detail rows
+//     if (is_array($details)) {
+//         $this->admin_model->saveInprocessDimensionalReportDetails(
+//             $report_id,
+//             $details
+//         );
+//     } else {
+//         $this->db->where('report_id', $report_id);
+//         $this->db->delete(
+//             'tbl_cnc_inprocess_daimensional_report_details'
+//         );
+//     }
 
-    if ($this->db->trans_status() === FALSE) {
+//     if ($this->db->trans_status() === FALSE) {
 
-        $this->db->trans_rollback();
+//         $this->db->trans_rollback();
 
-        echo json_encode(array(
-            'status' => false,
-            'message' => 'Database error. Report not saved.'
-        ));
+//         echo json_encode(array(
+//             'status' => false,
+//             'message' => 'Database error. Report not saved.'
+//         ));
 
-    } else {
+//     } else {
 
-        $this->db->trans_commit();
+//         $this->db->trans_commit();
 
-        echo json_encode(array(
-            'status' => true,
-            'message' => 'Report saved successfully.',
-            'report_id' => $report_id,
-            'redirect' => ADMIN_PATH .
-                'inprocessdaimensionalreport/' . $cnc_id
-        ));
-    }
-}
+//         echo json_encode(array(
+//             'status' => true,
+//             'message' => 'Report saved successfully.',
+//             'report_id' => $report_id,
+//             'redirect' => ADMIN_PATH .
+//                 'inprocessdaimensionalreport/' . $cnc_id
+//         ));
+//     }
+// }
 
 
 public function getSetupParameters()
@@ -36957,6 +36957,234 @@ public function getSetupParameters()
         ));
     }
 }
+
+
+
+
+
+/* SAVE AND UPDATE */
+
+public function saveInprocessDimensionalReport()
+{
+    $cnc_id = (int)$this->input->post('cnc_id');
+    $report_id = (int)$this->input->post('report_id');
+    $operator_id = (int)$this->input->post('operator_id');
+
+    if (!$cnc_id || !$operator_id) {
+        echo json_encode(array(
+            'status' => false,
+            'message' => 'CNC Job and Operator are required.'
+        ));
+        return;
+    }
+
+    $cncData = $this->admin_model->getCNCJobDetails($cnc_id);
+
+    if (empty($cncData)) {
+        echo json_encode(array(
+            'status' => false,
+            'message' => 'Invalid CNC Job.'
+        ));
+        return;
+    }
+
+    $reportData = array(
+        'cnc_id'         => $cnc_id,
+        'operator_id'    => $operator_id,
+        'machine_id'     => (int)$this->input->post('machine_id'),
+        'parameter_id'   => (int)$this->input->post('parameter_id'),
+        'job_no'         => $this->input->post('job_no', TRUE),
+        'document_no'    => $this->input->post('document_no', TRUE),
+        'part_no'        => $this->input->post('part_no', TRUE),
+        'fg'             => $this->input->post('fg', TRUE),
+        'material_grade' => $this->input->post('material_grade', TRUE),
+        'shift'          => $this->input->post('shift', TRUE),
+        'report_date'    => $this->input->post('report_date', TRUE),
+        'inspected_by'   => $this->input->post('inspected_by', TRUE),
+        'operator_sign'  => $this->input->post('operator_sign', TRUE)
+    );
+
+    $details = $this->input->post('details');
+
+    if (!is_array($details)) {
+        $details = array();
+    }
+
+    // Shift 2 uses first 8 columns in the existing detail table.
+    // Remove any values in the unused four slots.
+    if ($reportData['shift'] == 'Shift 2') {
+        foreach ($details as &$row) {
+            for ($i = 9; $i <= 12; $i++) {
+                $column = array(
+                    9 => 'time_530_630',
+                    10 => 'time_630_730',
+                    11 => 'time_730_830',
+                    12 => 'time_730_830'
+                );
+
+                if (isset($column[$i])) {
+                    $row[$column[$i]] = '';
+                }
+            }
+        }
+        unset($row);
+    }
+
+    $this->db->trans_begin();
+
+    if ($report_id > 0) {
+
+        $existing = $this->admin_model
+            ->getInprocessDimensionalReport($report_id, $cnc_id);
+
+        if (empty($existing)) {
+            $this->db->trans_rollback();
+
+            echo json_encode(array(
+                'status' => false,
+                'message' => 'Report not found.'
+            ));
+            return;
+        }
+
+        $this->admin_model->updateInprocessDimensionalReport(
+            $report_id,
+            $cnc_id,
+            $reportData
+        );
+
+        $this->admin_model->saveInprocessDimensionalReportDetails(
+            $report_id,
+            $details
+        );
+
+        $message = 'Report updated successfully.';
+
+    } else {
+
+        $reportData['createdBy'] = $this->session->userdata('userId');
+
+        $report_id = $this->admin_model
+            ->insertInprocessDimensionalReport($reportData);
+
+        if (!$report_id) {
+            $this->db->trans_rollback();
+
+            echo json_encode(array(
+                'status' => false,
+                'message' => 'Unable to create report.'
+            ));
+            return;
+        }
+
+        $this->admin_model->saveInprocessDimensionalReportDetails(
+            $report_id,
+            $details
+        );
+
+        $message = 'Report saved successfully.';
+    }
+
+    if ($this->db->trans_status() === FALSE) {
+        $this->db->trans_rollback();
+
+        echo json_encode(array(
+            'status' => false,
+            'message' => 'Database operation failed.'
+        ));
+        return;
+    }
+
+    $this->db->trans_commit();
+
+    echo json_encode(array(
+        'status' => true,
+        'message' => $message,
+        'redirect' => ADMIN_PATH .
+            'inprocessdaimensionalreport/' . $cnc_id
+    ));
+}
+
+
+/* AJAX FETCH */
+
+
+public function fetchInprocessDimensionalReport()
+{
+    $cnc_id = (int)$this->input->post('cnc_id');
+    $search = trim($this->input->post('search'));
+
+    if ($cnc_id <= 0) {
+        return $this->output
+            ->set_content_type('application/json')
+            ->set_output(json_encode(array(
+                'status' => false,
+                'message' => 'Invalid CNC ID',
+                'data' => array()
+            )));
+    }
+
+    $reportList = $this->admin_model
+        ->getInprocessDimensionalReportList($cnc_id, $search);
+
+    return $this->output
+        ->set_content_type('application/json')
+        ->set_output(json_encode(array(
+            'status' => true,
+            'data' => $reportList ? $reportList : array()
+        )));
+}
+
+
+/* PERMANENT DELETE */
+
+public function deleteInprocessDimensionalReport()
+{
+    $id = (int)$this->input->post('id');
+    $cnc_id = (int)$this->input->post('cnc_id');
+
+    $report = $this->admin_model
+        ->getInprocessDimensionalReport($id, $cnc_id);
+
+    if (empty($report)) {
+        echo json_encode(array(
+            'status' => false,
+            'message' => 'Report not found.'
+        ));
+        return;
+    }
+
+    $this->db->trans_begin();
+
+    $this->db->where('report_id', $id);
+    $this->db->delete(
+        'tbl_cnc_inprocess_daimensional_report_details'
+    );
+
+    $this->db->where('id', $id);
+    $this->db->where('cnc_id', $cnc_id);
+    $this->db->delete(
+        'tbl_cnc_inprocess_daimensional_report'
+    );
+
+    if ($this->db->trans_status() === FALSE) {
+        $this->db->trans_rollback();
+
+        echo json_encode(array(
+            'status' => false,
+            'message' => 'Delete failed.'
+        ));
+        return;
+    }
+
+    $this->db->trans_commit();
+
+    echo json_encode(array(
+        'status' => true,
+        'message' => 'Report permanently deleted.'
+    ));
+}
+
 
 
 

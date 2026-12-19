@@ -30912,124 +30912,124 @@ public function getCNCJobDetails($cnc_id)
 }
 
 
-public function getInprocessDimensionalReportList($cnc_id, $search = '')
-{
-    $this->db->select('
-        r.id,
-        r.cnc_id,
-        r.job_no,
-        r.operator_id,
-        r.report_date,
-        r.document_no,
-        r.part_no,
-        r.lot_qty,
-        o.operator_name
-    ');
+// public function getInprocessDimensionalReportList($cnc_id, $search = '')
+// {
+//     $this->db->select('
+//         r.id,
+//         r.cnc_id,
+//         r.job_no,
+//         r.operator_id,
+//         r.report_date,
+//         r.document_no,
+//         r.part_no,
+//         r.lot_qty,
+//         o.operator_name
+//     ');
 
-    $this->db->from('tbl_cnc_inprocess_daimensional_report as r');
+//     $this->db->from('tbl_cnc_inprocess_daimensional_report as r');
 
-    $this->db->join(
-        'tbl_operator as o',
-        'o.operator_id = r.operator_id',
-        'left'
-    );
+//     $this->db->join(
+//         'tbl_operator as o',
+//         'o.operator_id = r.operator_id',
+//         'left'
+//     );
 
-    $this->db->where('r.cnc_id', (int)$cnc_id);
-    $this->db->where('r.status', 1);
+//     $this->db->where('r.cnc_id', (int)$cnc_id);
+//     $this->db->where('r.status', 1);
 
-    if ($search != '') {
-        $this->db->group_start();
-        $this->db->like('r.job_no', $search);
-        $this->db->or_like('r.part_no', $search);
-        $this->db->or_like('r.document_no', $search);
-        $this->db->or_like('o.operator_name', $search);
-        $this->db->group_end();
-    }
+//     if ($search != '') {
+//         $this->db->group_start();
+//         $this->db->like('r.job_no', $search);
+//         $this->db->or_like('r.part_no', $search);
+//         $this->db->or_like('r.document_no', $search);
+//         $this->db->or_like('o.operator_name', $search);
+//         $this->db->group_end();
+//     }
 
-    $this->db->order_by('r.id', 'DESC');
+//     $this->db->order_by('r.id', 'DESC');
 
-    return $this->db->get()->result_array();
-}
-
-
-public function getInprocessDimensionalReport($id, $cnc_id)
-{
-    return $this->db
-        ->where('id', (int)$id)
-        ->where('cnc_id', (int)$cnc_id)
-        ->where('status', 1)
-        ->get('tbl_cnc_inprocess_daimensional_report')
-        ->row_array();
-}
+//     return $this->db->get()->result_array();
+// }
 
 
-public function getInprocessDimensionalReportDetails($report_id)
-{
-    return $this->db
-        ->where('report_id', (int)$report_id)
-        ->order_by('sr_no', 'ASC')
-        ->get('tbl_cnc_inprocess_daimensional_report_details')
-        ->result_array();
-}
-
-public function insertInprocessDimensionalReport($data)
-{
-    $this->db->insert(
-        'tbl_cnc_inprocess_daimensional_report',
-        $data
-    );
-
-    return $this->db->insert_id();
-}
+// public function getInprocessDimensionalReport($id, $cnc_id)
+// {
+//     return $this->db
+//         ->where('id', (int)$id)
+//         ->where('cnc_id', (int)$cnc_id)
+//         ->where('status', 1)
+//         ->get('tbl_cnc_inprocess_daimensional_report')
+//         ->row_array();
+// }
 
 
-public function updateInprocessDimensionalReport($id, $cnc_id, $data)
-{
-    $this->db->where('id', (int)$id);
-    $this->db->where('cnc_id', (int)$cnc_id);
+// public function getInprocessDimensionalReportDetails($report_id)
+// {
+//     return $this->db
+//         ->where('report_id', (int)$report_id)
+//         ->order_by('sr_no', 'ASC')
+//         ->get('tbl_cnc_inprocess_daimensional_report_details')
+//         ->result_array();
+// }
 
-    return $this->db->update(
-        'tbl_cnc_inprocess_daimensional_report',
-        $data
-    );
-}
+// public function insertInprocessDimensionalReport($data)
+// {
+//     $this->db->insert(
+//         'tbl_cnc_inprocess_daimensional_report',
+//         $data
+//     );
 
-public function saveInprocessDimensionalReportDetails($report_id, $rows)
-{
-    $this->db->where('report_id', (int)$report_id);
+//     return $this->db->insert_id();
+// }
 
-    $this->db->delete(
-        'tbl_cnc_inprocess_daimensional_report_details'
-    );
 
-    if (!empty($rows) && is_array($rows)) {
+// public function updateInprocessDimensionalReport($id, $cnc_id, $data)
+// {
+//     $this->db->where('id', (int)$id);
+//     $this->db->where('cnc_id', (int)$cnc_id);
 
-        foreach ($rows as $row) {
+//     return $this->db->update(
+//         'tbl_cnc_inprocess_daimensional_report',
+//         $data
+//     );
+// }
 
-            $insertData = array(
-                'report_id' => $report_id,
-                'sr_no' => $row['sr_no'],
-                'parameter' => $row['parameter'],
-                'time_7_8' => $row['time_7_8'],
-                'time_8_9' => $row['time_8_9'],
-                'time_9_10' => $row['time_9_10'],
-                'time_10_11' => $row['time_10_11'],
-                'time_11_12' => $row['time_11_12'],
-                'time_12_1' => $row['time_12_1'],
-                'time_1_130' => $row['time_1_130'],
-                'time_130_230' => $row['time_130_230'],
-                'time_230_330' => $row['time_230_330']
-            );
+// public function saveInprocessDimensionalReportDetails($report_id, $rows)
+// {
+//     $this->db->where('report_id', (int)$report_id);
 
-            $this->db->insert(
-                'tbl_cnc_inprocess_daimensional_report_details',
-                $insertData
-            );
-        }
-    }
+//     $this->db->delete(
+//         'tbl_cnc_inprocess_daimensional_report_details'
+//     );
 
-    return true;
-}
+//     if (!empty($rows) && is_array($rows)) {
+
+//         foreach ($rows as $row) {
+
+//             $insertData = array(
+//                 'report_id' => $report_id,
+//                 'sr_no' => $row['sr_no'],
+//                 'parameter' => $row['parameter'],
+//                 'time_7_8' => $row['time_7_8'],
+//                 'time_8_9' => $row['time_8_9'],
+//                 'time_9_10' => $row['time_9_10'],
+//                 'time_10_11' => $row['time_10_11'],
+//                 'time_11_12' => $row['time_11_12'],
+//                 'time_12_1' => $row['time_12_1'],
+//                 'time_1_130' => $row['time_1_130'],
+//                 'time_130_230' => $row['time_130_230'],
+//                 'time_230_330' => $row['time_230_330']
+//             );
+
+//             $this->db->insert(
+//                 'tbl_cnc_inprocess_daimensional_report_details',
+//                 $insertData
+//             );
+//         }
+//     }
+
+//     return true;
+// }
 
 
 // public function getSetupParameters($setup_id)
@@ -31084,6 +31084,154 @@ public function getSetupParameters($setup_id)
 
     return $parameters;
 }
+
+
+
+/* GET REPORT LIST */
+
+public function getInprocessDimensionalReportList($cnc_id, $search = '')
+{
+   $this->db->select('
+    r.id,
+    r.cnc_id,
+    r.report_date,
+    r.job_no,
+    r.part_no,
+    r.operator_id,
+    r.document_no,
+    r.machine_id,
+    r.parameter_id,
+    r.shift,
+    o.operator_name
+');
+    $this->db->from('tbl_cnc_inprocess_daimensional_report r');
+    $this->db->join(
+        'tbl_operator o',
+        'o.operator_id = r.operator_id',
+        'left'
+    );
+
+    $this->db->where('r.cnc_id', (int)$cnc_id);
+
+    if ($search != '') {
+        $this->db->group_start();
+        $this->db->like('r.job_no', $search);
+        $this->db->or_like('r.part_no', $search);
+        $this->db->or_like('r.fg', $search);
+        $this->db->or_like('o.operator_name', $search);
+        $this->db->group_end();
+    }
+
+    $this->db->order_by('r.id', 'DESC');
+
+    return $this->db->get()->result_array();
+}
+
+
+/* GET SINGLE REPORT */
+
+public function getInprocessDimensionalReport($id, $cnc_id)
+{
+    return $this->db
+        ->where('id', (int)$id)
+        ->where('cnc_id', (int)$cnc_id)
+        ->get('tbl_cnc_inprocess_daimensional_report')
+        ->row_array();
+}
+
+
+/* GET REPORT DETAILS */
+
+public function getInprocessDimensionalReportDetails($report_id)
+{
+    return $this->db
+        ->where('report_id', (int)$report_id)
+        ->order_by('sr_no', 'ASC')
+        ->get('tbl_cnc_inprocess_daimensional_report_details')
+        ->result_array();
+}
+
+
+/* INSERT MAIN REPORT */
+
+public function insertInprocessDimensionalReport($data)
+{
+    $this->db->insert(
+        'tbl_cnc_inprocess_daimensional_report',
+        $data
+    );
+
+    return $this->db->insert_id();
+}
+
+
+/* UPDATE MAIN REPORT */
+
+public function updateInprocessDimensionalReport($id, $cnc_id, $data)
+{
+    $data['updatedBy'] = $this->session->userdata('userId');
+    $data['updatedDtm'] = date('Y-m-d H:i:s');
+
+    return $this->db
+        ->where('id', (int)$id)
+        ->where('cnc_id', (int)$cnc_id)
+        ->update('tbl_cnc_inprocess_daimensional_report', $data);
+}
+
+
+/* INSERT / REPLACE DETAIL ROWS */
+
+public function saveInprocessDimensionalReportDetails($report_id, $rows)
+{
+    $report_id = (int)$report_id;
+
+    // Remove old detail rows before inserting updated rows.
+    $this->db
+        ->where('report_id', $report_id)
+        ->delete('tbl_cnc_inprocess_daimensional_report_details');
+
+    $columns = array(
+        'time_8_9',
+        'time_9_10',
+        'time_10_11',
+        'time_11_12',
+        'time_12_1',
+        'time_130_230',
+        'time_230_330',
+        'time_330_430',
+        'time_430_530',
+        'time_530_630',
+        'time_630_730',
+        'time_730_830'
+    );
+
+    $insertData = array();
+
+    foreach ($rows as $row) {
+
+        $detail = array(
+            'report_id' => $report_id,
+            'sr_no' => (int)($row['sr_no'] ?? 0),
+            'parameter' => trim($row['parameter'] ?? '')
+        );
+
+        foreach ($columns as $column) {
+            $detail[$column] = $row[$column] ?? '';
+        }
+
+        $insertData[] = $detail;
+    }
+
+    if (!empty($insertData)) {
+        return $this->db->insert_batch(
+            'tbl_cnc_inprocess_daimensional_report_details',
+            $insertData
+        );
+    }
+
+    return true;
+}
+
 
 
 

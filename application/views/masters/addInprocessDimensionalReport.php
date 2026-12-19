@@ -616,7 +616,166 @@ $(document).ready(function () {
     // Correct timing is also applied when opening an existing report.
     changeShiftTiming(false);
 
-    // Setup select karte hi Parameter Master se parameters load honge.
+    // // Setup select karte hi Parameter Master se parameters load honge.
+    // $('#parameter_id').on('change', function () {
+
+    //     var setupId = $(this).val();
+
+    //     if (!setupId) {
+    //         $('.setup-parameter').val('');
+    //         return;
+    //     }
+
+    //     $.ajax({
+    //         url: "<?= ADMIN_PATH ?>getSetupParameters",
+    //         type: "POST",
+    //         data: {
+    //             parameter_id: setupId
+    //         },
+    //         dataType: "json",
+
+    //         beforeSend: function () {
+    //             $('.setup-parameter').prop('disabled', true).val('');
+    //         },
+
+    //         success: function (response) {
+
+    //             $('.setup-parameter').val('');
+
+    //             if (response.status && Array.isArray(response.parameters)) {
+
+    //                 $.each(response.parameters, function (index, item) {
+
+    //                     if (index < 12) {
+    //                         var parameterName = item.parameter_name || item.parameter || '';
+
+    //                         $('.setup-parameter[data-row="' + index + '"]')
+    //                             .val(parameterName);
+    //                     }
+
+    //                 });
+
+    //                 if (response.parameters.length === 0) {
+    //                     Swal.fire(
+    //                         'No Parameters Found',
+    //                         'No parameters are configured for this setup.',
+    //                         'warning'
+    //                     );
+    //                 }
+
+    //             } else {
+    //                 Swal.fire(
+    //                     'No Parameters Found',
+    //                     response.message || 'No parameters are configured for this setup.',
+    //                     'warning'
+    //                 );
+    //             }
+    //         },
+
+    //         error: function (xhr) {
+    //             console.log(xhr.responseText);
+
+    //             Swal.fire(
+    //                 'Error!',
+    //                 'Unable to load setup parameters.',
+    //                 'error'
+    //             );
+    //         },
+
+    //         complete: function () {
+    //             $('.setup-parameter').prop('disabled', false);
+    //         }
+    //     });
+
+    // });
+
+    // $('#dimensionalReportForm').on('submit', function (e) {
+
+    //     e.preventDefault();
+
+    //     var form = $(this);
+    //     var saveBtn = $('#saveReportBtn');
+
+    //     if (!form[0].checkValidity()) {
+    //         form[0].reportValidity();
+    //         return false;
+    //     }
+
+    //     $.ajax({
+
+    //         url: "<?= ADMIN_PATH ?>saveInprocessDimensionalReport",
+    //         type: "POST",
+    //         data: form.serialize(),
+    //         dataType: "json",
+
+    //         beforeSend: function () {
+
+    //             saveBtn.prop('disabled', true);
+
+    //             saveBtn.html(
+    //                 '<i class="fa fa-spinner fa-spin"></i> Saving...'
+    //             );
+    //         },
+
+    //       success: function (response) {
+
+    //             console.log('Save Response:', response);
+
+    //             if (response.status === true) {
+
+    //                 Swal.fire({
+    //                     icon: 'success',
+    //                     title: 'Success!',
+    //                     text: response.message,
+    //                     timer: 1200,
+    //                     showConfirmButton: false
+    //                 }).then(function () {
+
+    //                     window.location.href = response.redirect;
+
+    //                 });
+
+    //             } else {
+
+    //                 Swal.fire('Error', response.message || 'Unable to save report', 'error');
+
+    //             }
+    //         },
+
+    //         error: function (xhr) {
+
+    //             console.log(xhr.responseText);
+
+    //             Swal.fire(
+    //                 'Error!',
+    //                 'Something went wrong while saving the report.',
+    //                 'error'
+    //             );
+
+    //             saveBtn.prop('disabled', false);
+
+    //             saveBtn.html(
+    //                 '<?= $isEdit ? 'Update Report' : 'Save Report' ?>'
+    //             );
+    //         }
+
+    //     });
+
+    //     return false;
+    // });
+
+});
+</script>
+
+
+
+<script>
+$(document).ready(function () {
+
+    // =====================================
+    // LOAD SETUP PARAMETERS
+    // =====================================
+
     $('#parameter_id').on('change', function () {
 
         var setupId = $(this).val();
@@ -647,12 +806,13 @@ $(document).ready(function () {
                     $.each(response.parameters, function (index, item) {
 
                         if (index < 12) {
-                            var parameterName = item.parameter_name || item.parameter || '';
+
+                            var parameterName =
+                                item.parameter_name || item.parameter || '';
 
                             $('.setup-parameter[data-row="' + index + '"]')
                                 .val(parameterName);
                         }
-
                     });
 
                     if (response.parameters.length === 0) {
@@ -664,6 +824,7 @@ $(document).ready(function () {
                     }
 
                 } else {
+
                     Swal.fire(
                         'No Parameters Found',
                         response.message || 'No parameters are configured for this setup.',
@@ -673,7 +834,7 @@ $(document).ready(function () {
             },
 
             error: function (xhr) {
-                console.log(xhr.responseText);
+                console.log('Parameter Error:', xhr.responseText);
 
                 Swal.fire(
                     'Error!',
@@ -689,12 +850,20 @@ $(document).ready(function () {
 
     });
 
+
+    // =====================================
+    // SAVE / UPDATE DIMENSIONAL REPORT
+    // =====================================
+
     $('#dimensionalReportForm').on('submit', function (e) {
 
         e.preventDefault();
 
         var form = $(this);
         var saveBtn = $('#saveReportBtn');
+
+        var originalButtonText =
+            <?= json_encode($isEdit ? 'Update Report' : 'Save Report') ?>;
 
         if (!form[0].checkValidity()) {
             form[0].reportValidity();
@@ -704,8 +873,11 @@ $(document).ready(function () {
         $.ajax({
 
             url: "<?= ADMIN_PATH ?>saveInprocessDimensionalReport",
+
             type: "POST",
+
             data: form.serialize(),
+
             dataType: "json",
 
             beforeSend: function () {
@@ -719,48 +891,61 @@ $(document).ready(function () {
 
             success: function (response) {
 
-                if (response.status) {
+                console.log('Save Response:', response);
 
-                    Swal.fire({
-                        title: 'Success!',
-                        text: response.message,
-                        icon: 'success'
-                    }).then(function () {
+                if (response.status === true || response.status == 1) {
 
-                        window.location.href = response.redirect;
+                    var redirectUrl = response.redirect;
 
-                    });
+                    // Fallback URL if controller redirect is missing.
+                    if (!redirectUrl) {
+                        redirectUrl =
+                            <?= json_encode(ADMIN_PATH . 'inprocessdaimensionalreport/' . $cncId) ?>;
+                    }
+
+                    // Redirect independently of SweetAlert.
+                    setTimeout(function () {
+                        window.location.replace(redirectUrl);
+                    }, 1200);
+
+                    // Success notification.
+                    if (typeof Swal !== 'undefined') {
+
+                        Swal.fire({
+                            title: 'Success!',
+                            text: response.message || 'Report saved successfully.',
+                            icon: 'success',
+                            timer: 1000,
+                            showConfirmButton: false
+                        });
+                    }
 
                 } else {
 
+                    saveBtn.prop('disabled', false);
+                    saveBtn.html(originalButtonText);
+
                     Swal.fire(
                         'Error!',
-                        response.message,
+                        response.message || 'Unable to save report.',
                         'error'
-                    );
-
-                    saveBtn.prop('disabled', false);
-
-                    saveBtn.html(
-                        '<?= $isEdit ? 'Update Report' : 'Save Report' ?>'
                     );
                 }
             },
 
-            error: function (xhr) {
+            error: function (xhr, status, error) {
 
-                console.log(xhr.responseText);
+                console.log('AJAX Status:', status);
+                console.log('AJAX Error:', error);
+                console.log('Server Response:', xhr.responseText);
+
+                saveBtn.prop('disabled', false);
+                saveBtn.html(originalButtonText);
 
                 Swal.fire(
                     'Error!',
                     'Something went wrong while saving the report.',
                     'error'
-                );
-
-                saveBtn.prop('disabled', false);
-
-                saveBtn.html(
-                    '<?= $isEdit ? 'Update Report' : 'Save Report' ?>'
                 );
             }
 
@@ -771,3 +956,4 @@ $(document).ready(function () {
 
 });
 </script>
+
