@@ -36203,11 +36203,11 @@ $(document).ready(function() {
             "columnDefs": [
                 { "width": "5%", "targets": 0 },
                 { "width": "8%", "targets": 1 },
-                { "width": "12%", "targets": [2, 3, 4] },
+                { "width": "10%", "targets": [2, 3, 4] },
                 { "width": "10%", "targets": [5, 6] },
                 { "width": "8%", "targets": 7 },
                 { "width": "10%", "targets": 8 },
-                { "width": "10%", "targets": 9 }
+                { "width": "15%", "targets": 9 }
             ],
 
             responsive: true,

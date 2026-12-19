@@ -30636,7 +30636,7 @@ public function getCNCData($params)
             <a href="'.ADMIN_PATH.'jobNumberWiseInsertDetails/'.$cnc_id.'"
                 title="Job Number Wise Insert Details">
                 <i style="font-size: x-large; cursor: pointer;" class="fa fa-plus-circle"></i>
-                </a>
+                </a>&nbsp;&nbsp
         ';
 
 
