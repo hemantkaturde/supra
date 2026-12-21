@@ -318,9 +318,9 @@ for ($i = count($details); $i < 12; $i++) {
                         <!-- MATERIAL GRADE -->
                         <div class="col-md-3 col-sm-6">
                             <div class="form-group">
-                                <label>Material Grade</label>
+                                <!-- <label>Material Grade</label> -->
 
-                                <input type="text"
+                                <input type="hidden"
                                        name="material_grade"
                                        class="form-control"
                                        value="<?= html_escape($report['material_grade'] ?? $cncData['material_grade'] ?? '') ?>">

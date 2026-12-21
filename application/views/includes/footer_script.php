@@ -36204,10 +36204,10 @@ $(document).ready(function() {
                 { "width": "5%", "targets": 0 },
                 { "width": "8%", "targets": 1 },
                 { "width": "10%", "targets": [2, 3, 4] },
-                { "width": "10%", "targets": [5, 6] },
-                { "width": "8%", "targets": 7 },
-                { "width": "10%", "targets": 8 },
-                { "width": "15%", "targets": 9 }
+                { "width": "10%", "targets": 5 },
+                { "width": "8%", "targets": 6 },
+                { "width": "10%", "targets": 7 },
+                { "width": "15%", "targets": 8 }
             ],
 
             responsive: true,

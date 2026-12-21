@@ -51,7 +51,7 @@
                                         <th>Vendor PO</th>
                                         <th>Part Number</th>
                                         <th>Part Description</th>
-                                        <th>Material Grade</th>
+                                        <!-- <th>Material Grade</th> -->
                                         <th>Vendor PO Qty</th>
                                         <th>Remark</th>
                                         <th>Action</th>

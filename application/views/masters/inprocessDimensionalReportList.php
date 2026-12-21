@@ -38,11 +38,11 @@ $cncId = (int)($cncData['cnc_id'] ?? 0);
                         <b>Part No:</b><br>
                         <?= html_escape($cncData['part_number'] ?? '') ?>
                     </div>
-
+<!-- 
                     <div class="col-md-3 col-sm-6">
                         <b>Material Grade:</b><br>
                         <?= html_escape($cncData['material_grade'] ?? '') ?>
-                    </div>
+                    </div> -->
 
                     <div class="col-md-3 col-sm-6">
                         <b>Job Date:</b><br>

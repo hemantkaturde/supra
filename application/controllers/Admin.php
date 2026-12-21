@@ -36039,7 +36039,6 @@ public function fetchCNC()
             $value['po_number'],
             $value['part_number'],
             $value['part_description'],
-            $value['material_grade'],
             $value['vendor_po_qty'],
             $value['remark'],
             $value['action']

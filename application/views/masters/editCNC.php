@@ -185,7 +185,7 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-6">
+                                <!-- <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Material Grade</label>
 
@@ -198,7 +198,7 @@
 
                                         <span class="material_grade_error text-danger"></span>
                                     </div>
-                                </div>
+                                </div> -->
 
                             </div>
 
