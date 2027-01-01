@@ -1,51 +1,41 @@
 
-<?php
-$cncId = (int)($cncData['cnc_id'] ?? 0);
-?>
-
 <div class="content-wrapper">
 
-    <!-- PAGE HEADER -->
     <section class="content-header">
-        <h1>
-            <i class="fa fa-clock-o"></i>
-            Hourly Production Record
-        </h1>
+        <h1>Hourly Production Record</h1>
     </section>
 
     <section class="content">
 
         <!-- CNC JOB DETAILS -->
+
         <div class="box box-primary">
 
             <div class="box-header with-border">
-                <h3 class="box-title">
-                    <i class="fa fa-cogs"></i>
-                    CNC Job Details
-                </h3>
+                <h3 class="box-title">CNC Job Details</h3>
             </div>
 
             <div class="box-body">
 
                 <div class="row">
 
-                    <div class="col-md-3 col-sm-6">
-                        <b>Job No:</b><br>
+                    <div class="col-md-3">
+                        <b>Job No:</b>
                         <?= html_escape($cncData['job_no'] ?? '') ?>
                     </div>
 
-                    <div class="col-md-3 col-sm-6">
-                        <b>Part No:</b><br>
+                    <div class="col-md-3">
+                        <b>Part No:</b>
                         <?= html_escape($cncData['part_number'] ?? '') ?>
                     </div>
 
-                    <div class="col-md-3 col-sm-6">
-                        <b>Material Grade:</b><br>
+                    <div class="col-md-3">
+                        <b>Material Grade:</b>
                         <?= html_escape($cncData['material_grade'] ?? '') ?>
                     </div>
 
-                    <div class="col-md-3 col-sm-6">
-                        <b>Job Date:</b><br>
+                    <div class="col-md-3">
+                        <b>Job Date:</b>
                         <?= !empty($cncData['job_date'])
                             ? date('d-m-Y', strtotime($cncData['job_date']))
                             : '' ?>
@@ -54,25 +44,25 @@ $cncId = (int)($cncData['cnc_id'] ?? 0);
                 </div>
 
             </div>
+
         </div>
 
 
-        <!-- HOURLY PRODUCTION LIST -->
+        <!-- REPORT LIST -->
+
         <div class="box box-info">
 
             <div class="box-header with-border">
 
-                <h3 class="box-title">
-                    <i class="fa fa-list"></i>
-                    Production Record List
-                </h3>
+                <h3 class="box-title">Report List</h3>
 
                 <div class="box-tools pull-right">
 
-                   <a href="<?= ADMIN_PATH ?>addHourlyProductionRecord/<?= $cncId ?>"
-                    class="btn btn-primary btn-sm">
+                    <a href="<?= ADMIN_PATH ?>addHourlyProductionRecord/<?= (int)$cncData['cnc_id'] ?>"
+                       class="btn btn-primary btn-sm">
 
-                        <i class="fa fa-plus"></i> Add New Report
+                        <i class="fa fa-plus"></i>
+                        Add New Report
 
                     </a>
 
@@ -83,7 +73,6 @@ $cncId = (int)($cncData['cnc_id'] ?? 0);
 
             <div class="box-body">
 
-                <!-- SEARCH -->
                 <div class="row" style="margin-bottom:15px;">
 
                     <div class="col-md-4">
@@ -91,47 +80,41 @@ $cncId = (int)($cncData['cnc_id'] ?? 0);
                         <input type="text"
                                id="searchHourlyReport"
                                class="form-control"
-                               placeholder="Search Production Record...">
-
-                    </div>
-
-                    <div class="col-md-8 text-right">
-
-                        <span id="hourlyReportCount" class="text-muted"></span>
+                               placeholder="Search Report...">
 
                     </div>
 
                 </div>
 
 
-                <!-- TABLE -->
                 <div class="table-responsive">
 
-                    <table class="table table-bordered table-striped table-hover">
+                    <table class="table table-bordered table-striped">
 
                         <thead>
 
                             <tr>
-                                <th width="60">Sr. No.</th>
+
+                                <th>Sr.No.</th>
                                 <th>Report Date</th>
                                 <th>Job No.</th>
                                 <th>Part No.</th>
                                 <th>Operator</th>
-                                <th>Operation</th>
-                                <th>Machine No.</th>
+                                <th>Vendor PO No.</th>
+                                <th>Order Qty.</th>
                                 <th>Shift</th>
-                                <th>Document No.</th>
-                                <th width="130">Action</th>
+                                <th>Action</th>
+
                             </tr>
 
                         </thead>
 
+
                         <tbody id="hourlyReportList">
 
                             <tr>
-                                <td colspan="10" class="text-center">
-                                    <i class="fa fa-spinner fa-spin"></i>
-                                    Loading records...
+                                <td colspan="9" class="text-center">
+                                    Loading...
                                 </td>
                             </tr>
 
@@ -154,15 +137,13 @@ $cncId = (int)($cncData['cnc_id'] ?? 0);
 
 $(document).ready(function () {
 
-    var cnc_id = <?= $cncId ?>;
+    var cnc_id = <?= (int)$cncData['cnc_id'] ?>;
 
     var searchTimer;
 
-    var request = null;
-
 
     // =====================================
-    // HTML ESCAPE
+    // ESCAPE HTML
     // =====================================
 
     function escapeHtml(value) {
@@ -175,18 +156,14 @@ $(document).ready(function () {
 
 
     // =====================================
-    // LOAD HOURLY PRODUCTION LIST
+    // LOAD REPORT LIST
     // =====================================
 
     function loadHourlyReportList(search) {
 
         search = search || '';
 
-        if (request !== null) {
-            request.abort();
-        }
-
-        request = $.ajax({
+        $.ajax({
 
             url: "<?= ADMIN_PATH ?>fetchHourlyProductionRecord",
 
@@ -202,9 +179,7 @@ $(document).ready(function () {
             beforeSend: function () {
 
                 $('#hourlyReportList').html(
-                    '<tr><td colspan="10" class="text-center">' +
-                    '<i class="fa fa-spinner fa-spin"></i> Loading records...' +
-                    '</td></tr>'
+                    '<tr><td colspan="9" class="text-center">Loading...</td></tr>'
                 );
 
             },
@@ -215,17 +190,13 @@ $(document).ready(function () {
 
                 if (
                     response.status &&
-                    Array.isArray(response.data) &&
+                    response.data &&
                     response.data.length > 0
                 ) {
 
                     $.each(response.data, function (index, row) {
 
-                        var reportId = parseInt(row.id, 10);
-
-                        var rowCncId = parseInt(row.cnc_id, 10);
-
-                        html += '<tr id="hourlyReportRow' + reportId + '">';
+                        html += '<tr id="hourlyRow' + row.id + '">';
 
                         html += '<td>' + (index + 1) + '</td>';
 
@@ -246,39 +217,37 @@ $(document).ready(function () {
                             '</td>';
 
                         html += '<td>' +
-                            escapeHtml(row.setup_name) +
+                            escapeHtml(row.po_no) +
                             '</td>';
 
                         html += '<td>' +
-                            escapeHtml(row.machine_no) +
+                            escapeHtml(row.order_qty) +
                             '</td>';
 
                         html += '<td>' +
                             escapeHtml(row.shift) +
                             '</td>';
 
-                        html += '<td>' +
-                            escapeHtml(row.document_no) +
-                            '</td>';
-
-
-                        // ACTION BUTTONS
                         html += '<td>';
 
                         html += '<a href="<?= ADMIN_PATH ?>editHourlyProductionRecord/' +
-                            reportId + '/' + rowCncId +
-                            '" class="btn btn-info btn-xs" title="Edit Record">';
+                            row.id + '/' + cnc_id +
+                            '" class="btn btn-info btn-xs" title="Edit">';
 
                         html += '<i class="fa fa-pencil"></i>';
 
                         html += '</a> ';
 
 
-                        html += '<button type="button" ' +
-                            'class="btn btn-danger btn-xs deleteHourlyReport" ' +
-                            'data-id="' + reportId + '" ' +
-                            'data-cnc="' + rowCncId + '" ' +
-                            'title="Permanent Delete">';
+                        html += '<button type="button" ';
+
+                        html += 'class="btn btn-danger btn-xs deleteHourlyReport" ';
+
+                        html += 'data-id="' + row.id + '" ';
+
+                        html += 'data-cnc="' + cnc_id + '" ';
+
+                        html += 'title="Delete">';
 
                         html += '<i class="fa fa-trash"></i>';
 
@@ -290,20 +259,12 @@ $(document).ready(function () {
 
                     });
 
-                    $('#hourlyReportCount').text(
-                        'Total Records: ' + response.data.length
-                    );
-
                 } else {
 
-                    html =
-                        '<tr>' +
-                        '<td colspan="10" class="text-center">' +
-                        'No Production Records Found' +
-                        '</td>' +
-                        '</tr>';
-
-                    $('#hourlyReportCount').text('Total Records: 0');
+                    html = '<tr>' +
+                        '<td colspan="9" class="text-center">' +
+                        'No Reports Found' +
+                        '</td></tr>';
 
                 }
 
@@ -311,32 +272,16 @@ $(document).ready(function () {
 
             },
 
-            error: function (xhr, status, error) {
+            error: function (xhr) {
 
-                if (status === 'abort') {
-                    return;
-                }
-
-                console.log('AJAX Status:', status);
-
-                console.log('AJAX Error:', error);
-
-                console.log('Server Response:', xhr.responseText);
-
-                $('#hourlyReportCount').text('');
+                console.log(xhr.responseText);
 
                 $('#hourlyReportList').html(
-                    '<tr>' +
-                    '<td colspan="10" class="text-center text-danger">' +
-                    'Unable to load production records.' +
-                    '</td>' +
-                    '</tr>'
+                    '<tr><td colspan="9" class="text-center text-danger">' +
+                    'Unable to load reports.' +
+                    '</td></tr>'
                 );
 
-            },
-
-            complete: function () {
-                request = null;
             }
 
         });
@@ -344,9 +289,7 @@ $(document).ready(function () {
     }
 
 
-    // =====================================
-    // INITIAL LOAD
-    // =====================================
+    // Initial Listing
 
     loadHourlyReportList();
 
@@ -375,9 +318,7 @@ $(document).ready(function () {
     // OLD SWEETALERT VERSION
     // =====================================
 
-    $(document).off('click', '.deleteHourlyReport');
-
-    $(document).on('click', '.deleteHourlyReport', function(e) {
+    $(document).on('click', '.deleteHourlyReport', function (e) {
 
         e.preventDefault();
 
@@ -387,7 +328,7 @@ $(document).ready(function () {
 
             title: "Are you sure?",
 
-            text: "This Hourly Production Record and all details will be permanently deleted!",
+            text: "This report and all hourly production details will be permanently deleted!",
 
             type: "warning",
 
@@ -403,9 +344,9 @@ $(document).ready(function () {
 
             closeOnConfirm: false,
 
-            closeOnCancel: true
+            closeOnCancel: false
 
-        }, function(isConfirm) {
+        }, function (isConfirm) {
 
             if (isConfirm) {
 
@@ -422,18 +363,15 @@ $(document).ready(function () {
 
                     dataType: "json",
 
-                    success: function(response) {
+                    success: function (response) {
 
-                        if (
-                            response.status == true ||
-                            response.status == 'success'
-                        ) {
+                        if (response.status == 'success') {
 
                             swal({
 
                                 title: "Deleted!",
 
-                                text: "Hourly Production Record Deleted Permanently!",
+                                text: response.message,
 
                                 type: "success",
 
@@ -441,9 +379,7 @@ $(document).ready(function () {
 
                                 closeOnConfirm: true
 
-                            }, function() {
-
-                                swal.close();
+                            }, function () {
 
                                 loadHourlyReportList(
                                     $('#searchHourlyReport').val()
@@ -455,7 +391,7 @@ $(document).ready(function () {
 
                             swal(
                                 "Error",
-                                response.message || "Record could not be deleted!",
+                                response.message || "Report could not be deleted!",
                                 "error"
                             );
 
@@ -463,7 +399,7 @@ $(document).ready(function () {
 
                     },
 
-                    error: function(xhr) {
+                    error: function (xhr) {
 
                         console.log(xhr.responseText);
 

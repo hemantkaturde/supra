@@ -813,6 +813,25 @@ $route['editInprocessDimensionalReport/(:num)/(:num)'] ='Admin/editInprocessDime
 $route['hourlyProductionRecord/(:num)'] ='Admin/hourlyProductionRecord/$1';
 $route['addHourlyProductionRecord/(:num)'] ='Admin/addHourlyProductionRecord/$1';
 
+// $route['addHourlyProductionRecord/(:num)'] =
+//     'Admin/addHourlyProductionRecord/$1';
+
+$route['editHourlyProductionRecord/(:num)/(:num)'] =
+    'Admin/editHourlyProductionRecord/$1/$2';
+
+$route['saveHourlyProductionRecord'] =
+    'Admin/saveHourlyProductionRecord';
+
+$route['hourlyProductionRecord/(:num)'] =
+    'Admin/hourlyProductionRecord/$1';
+
+$route['fetchHourlyProductionRecord'] =
+    'Admin/fetchHourlyProductionRecord';
+
+$route['deleteHourlyProductionRecord'] =
+    'Admin/deleteHourlyProductionRecord';
+
+
 //$route['fetchInprocessDimensionalReport'] ='Admin/fetchInprocessDimensionalReport';
 
 //$route['saveInprocessDimensionalReport'] ='Admin/saveInprocessDimensionalReport';

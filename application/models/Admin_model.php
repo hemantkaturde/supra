@@ -31284,6 +31284,169 @@ public function getCountMasterByFinId($fin_id)
 }
 
 
+public function getHourlyProductionRecordList($cnc_id, $search = '')
+{
+    $this->db->select('
+        r.*,
+        o.operator_name
+    ');
+
+    $this->db->from('tbl_cnc_hourly_production_record AS r');
+
+    $this->db->join(
+        'tbl_operator AS o',
+        'o.operator_id = r.operator_id',
+        'left'
+    );
+
+    $this->db->where('r.cnc_id', (int)$cnc_id);
+    $this->db->where('r.status', 1);
+
+    if (!empty($search)) {
+
+        $this->db->group_start();
+
+        $this->db->like('r.job_no', $search);
+        $this->db->or_like('r.part_no', $search);
+        $this->db->or_like('o.operator_name', $search);
+        $this->db->or_like('r.po_no', $search);
+        $this->db->or_like('r.document_no', $search);
+        $this->db->or_like('r.shift', $search);
+        $this->db->or_like('r.report_date', $search);
+
+        $this->db->group_end();
+    }
+
+    $this->db->order_by('r.id', 'DESC');
+
+    return $this->db->get()->result_array();
+}
+
+
+public function getHourlyProductionRecord($id, $cnc_id)
+{
+    $this->db->select('r.*, o.operator_name');
+
+    $this->db->from('tbl_cnc_hourly_production_record AS r');
+
+    $this->db->join(
+        'tbl_operator AS o',
+        'o.operator_id = r.operator_id',
+        'left'
+    );
+
+    $this->db->where('r.id', (int)$id);
+    $this->db->where('r.cnc_id', (int)$cnc_id);
+    $this->db->where('r.status', 1);
+
+    return $this->db->get()->row_array();
+}
+
+
+public function getHourlyProductionRecordDetails($report_id)
+{
+    return $this->db
+        ->where('report_id', (int)$report_id)
+        ->order_by('sr_no', 'ASC')
+        ->get('tbl_cnc_hourly_production_record_details')
+        ->result_array();
+}
+
+
+public function insertHourlyProductionRecord($data)
+{
+    $this->db->insert(
+        'tbl_cnc_hourly_production_record',
+        $data
+    );
+
+    return $this->db->insert_id();
+}
+
+
+public function updateHourlyProductionRecord($id, $cnc_id, $data)
+{
+    $this->db->where('id', (int)$id);
+    $this->db->where('cnc_id', (int)$cnc_id);
+
+    return $this->db->update(
+        'tbl_cnc_hourly_production_record',
+        $data
+    );
+}
+
+
+public function saveHourlyProductionRecordDetails($report_id, $rows)
+{
+    $this->db->where('report_id', (int)$report_id);
+
+    $this->db->delete(
+        'tbl_cnc_hourly_production_record_details'
+    );
+
+    if (empty($rows)) {
+        return true;
+    }
+
+    $insertData = array();
+
+    foreach ($rows as $row) {
+
+        $insertData[] = array(
+
+            'report_id' => (int)$report_id,
+
+            'sr_no' => (int)($row['sr_no'] ?? 0),
+
+            'working_time' => $row['working_time'] ?? '',
+
+            'cycle_time' => $row['cycle_time'] ?? NULL,
+
+            'actual_qty' => $row['actual_qty'] ?? NULL,
+
+            'production_qty' => $row['production_qty'] ?? NULL,
+
+            'lot_no' => $row['lot_no'] ?? '',
+
+            'lot_qty' => $row['lot_qty'] ?? NULL,
+
+            'lotwise_balance_qty' =>
+                $row['lotwise_balance_qty'] ?? NULL,
+
+            'total_comp_qty' =>
+                $row['total_comp_qty'] ?? NULL,
+
+            'rework_qty' => $row['rework_qty'] ?? NULL,
+
+            'rejection_qty' => $row['rejection_qty'] ?? NULL,
+
+            'mc_down_time' => $row['mc_down_time'] ?? ''
+
+        );
+    }
+
+    return $this->db->insert_batch(
+        'tbl_cnc_hourly_production_record_details',
+        $insertData
+    );
+}
+
+
+public function deleteHourlyProductionRecordDetails($report_id)
+{
+    return $this->db
+        ->where('report_id', (int)$report_id)
+        ->delete('tbl_cnc_hourly_production_record_details');
+}
+
+
+public function deleteHourlyProductionRecord($id, $cnc_id)
+{
+    return $this->db
+        ->where('id', (int)$id)
+        ->where('cnc_id', (int)$cnc_id)
+        ->delete('tbl_cnc_hourly_production_record');
+}
 
 }
 

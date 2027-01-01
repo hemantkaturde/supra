@@ -11,7 +11,7 @@ $shift = $report['shift'] ?? 'Shift 1';
 $timeSlots = array(
 
     'Shift 1' => array(
-        '7:00 TO 8:00 a.m.',
+        // '7:00 TO 8:00 a.m.',
         '8:00 TO 9:00 a.m.',
         '9:00 TO 10:00 a.m.',
         '10:00 TO 11:00 a.m.',
@@ -269,10 +269,13 @@ $details = $details ?? array();
                         </div>
 
 
-                        <div class="col-md-3">
+                       <div class="col-md-3">
                             <div class="form-group">
-
                                 <label>Setup</label>
+
+                                <?php
+                                $selectedSetup = trim((string)($report['count_setup'] ?? ''));
+                                ?>
 
                                 <select name="count_setup"
                                         id="count_setup"
@@ -285,14 +288,17 @@ $details = $details ?? array();
 
                                         for ($i = 1; $i <= 4; $i++) {
 
-                                            $setupKey = 'setup_'.$i;
-                                            $setupValue = $countMasterData[$setupKey] ?? '';
+                                            $setupKey = 'setup_' . $i;
+                                            $setupValue = trim((string)($countMasterData[$setupKey] ?? ''));
 
-                                            if ($setupValue !== '' && $setupValue !== null) {
+                                            if ($setupValue !== '') {
                                     ?>
 
-                                        <option value="<?= html_escape($setupValue) ?>">
+                                        <option value="<?= html_escape($setupValue) ?>"
+                                            <?= ($selectedSetup === $setupValue) ? 'selected="selected"' : '' ?>>
+
                                             Setup <?= $i ?> (<?= html_escape($setupValue) ?>)
+
                                         </option>
 
                                     <?php
@@ -302,7 +308,6 @@ $details = $details ?? array();
                                     ?>
 
                                 </select>
-
                             </div>
                         </div>
 
@@ -836,11 +841,82 @@ $(document).ready(function () {
 
 });
 
-$(document).on('change', '#count_setup', function() {
+$('#count_setup').on('change', function() {
+    $('#hourlyTableBody .cycle-time-input').val($(this).val());
+});
 
-    var setupValue = $(this).val();
 
-    $('#hourlyTableBody .cycle-time-input').val(setupValue);
+$('#hourlyProductionForm').on('submit', function(e) {
+
+    e.preventDefault();
+
+    var btn = $('#saveHourlyReportBtn');
+
+    $.ajax({
+
+        url: "<?= ADMIN_PATH ?>saveHourlyProductionRecord",
+        type: "POST",
+        data: $(this).serialize(),
+        dataType: "json",
+
+        beforeSend: function() {
+
+            btn.prop('disabled', true);
+            btn.html('<i class="fa fa-spinner fa-spin"></i> Saving...');
+
+        },
+
+        success: function(response) {
+
+            if (response.status) {
+
+                swal({
+
+                    title: "Success!",
+                    text: response.message,
+                    type: "success",
+                    confirmButtonText: "Ok",
+                    closeOnConfirm: true
+
+                }, function() {
+
+                    window.location.href = response.redirect;
+
+                });
+
+            } else {
+
+                swal(
+                    "Error",
+                    response.message,
+                    "error"
+                );
+
+            }
+
+        },
+
+        error: function(xhr) {
+
+            console.log(xhr.responseText);
+
+            swal(
+                "Error",
+                "Something went wrong while saving.",
+                "error"
+            );
+
+        },
+
+        complete: function() {
+
+            btn.prop('disabled', false);
+
+            btn.html('<i class="fa fa-save"></i> Save Report');
+
+        }
+
+    });
 
 });
 

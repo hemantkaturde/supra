@@ -37267,5 +37267,318 @@ public function deleteInprocessDimensionalReport()
     }
 
 
+    
+    public function editHourlyProductionRecord($id, $cnc_id)
+{
+    $id = (int)$id;
+    $cnc_id = (int)$cnc_id;
+
+    $data['cncData'] = $this->admin_model->getCNCJobDetails($cnc_id);
+
+    if (empty($data['cncData'])) {
+        show_404();
+        return;
+    }
+
+    $data['report'] = $this->admin_model
+        ->getHourlyProductionRecord($id, $cnc_id);
+
+    if (empty($data['report'])) {
+        show_404();
+        return;
+    }
+
+    $data['details'] = $this->admin_model
+        ->getHourlyProductionRecordDetails($id);
+
+    // Master dropdowns
+    $data['operatorList'] = $this->admin_model->getOperatorList();
+
+    $data['countMasterData'] = $this->admin_model
+        ->getCountMasterByFinId($data['cncData']['fin_id']);
+
+    $data['vendorPoData'] = $this->admin_model
+        ->getVendorPOByCNCJob($cnc_id);
+
+    $data['operationList'] = $this->admin_model
+        ->operationList($data['cncData']['fin_id']);
+
+        $data['report'] = $this->admin_model
+    ->getHourlyProductionRecord($id, $cnc_id);
+
+$data['details'] = $this->admin_model
+    ->getHourlyProductionRecordDetails($id);
+
+    // Keep your existing Machine Master list function here.
+    // $data['machinmasterList'] = ...
+
+    $data['isEdit'] = true;
+
+    $this->global['pageTitle'] = 'Edit Hourly Production Record';
+
+    $this->loadViews(
+        'masters/addHourlyProductionRecord',
+        $this->global,
+        $data,
+        NULL
+    );
+}
+
+
+public function saveHourlyProductionRecord()
+{
+    $cnc_id = (int)$this->input->post('cnc_id');
+    $id = (int)$this->input->post('id');
+
+    if ($cnc_id <= 0) {
+        echo json_encode(array(
+            'status' => false,
+            'message' => 'Invalid CNC Job.'
+        ));
+        return;
+    }
+
+    $cncData = $this->admin_model->getCNCJobDetails($cnc_id);
+
+    if (empty($cncData)) {
+        echo json_encode(array(
+            'status' => false,
+            'message' => 'CNC Job not found.'
+        ));
+        return;
+    }
+
+    $operator_id = (int)$this->input->post('operator_id');
+
+    if ($operator_id <= 0) {
+        echo json_encode(array(
+            'status' => false,
+            'message' => 'Please select Operator.'
+        ));
+        return;
+    }
+
+    $reportData = array(
+
+        'cnc_id' => $cnc_id,
+
+        'part_number_id' => (int)$cncData['fin_id'],
+
+        'operator_id' => $operator_id,
+
+        'previous_day_count' =>
+            $this->input->post('previous_day_count'),
+
+        'job_no' => $cncData['job_no'],
+
+        'parameter_id' =>
+            (int)$this->input->post('parameter_id'),
+
+        'count_setup' =>
+            $this->input->post('count_setup', true),
+
+        'description' =>
+            $this->input->post('description', true),
+
+        'machine_id' =>
+            (int)$this->input->post('machine_id'),
+
+        'part_no' => $cncData['part_number'],
+
+        'material_grade' =>
+            $this->input->post('material_grade', true),
+
+        'vendor_name' =>
+            $this->input->post('vendor_name', true),
+
+        'po_no' =>
+            $this->input->post('po_no', true),
+
+        'order_qty' =>
+            $this->input->post('order_qty'),
+
+        'document_no' =>
+            $this->input->post('document_no', true),
+
+        'shift' =>
+            $this->input->post('shift', true),
+
+        'report_date' =>
+            $this->input->post('report_date', true),
+
+        'operator_sign_1' =>
+            $this->input->post('operator_sign_1', true),
+
+        'operator_sign_2' =>
+            $this->input->post('operator_sign_2', true)
+
+    );
+
+    $details = $this->input->post('details');
+
+    if (!is_array($details)) {
+        $details = array();
+    }
+
+    $userId = (int)$this->session->userdata('userId');
+
+    $this->db->trans_begin();
+
+    if ($id > 0) {
+
+        // Verify existing report
+        $existingReport = $this->admin_model
+            ->getHourlyProductionRecord($id, $cnc_id);
+
+        if (empty($existingReport)) {
+
+            $this->db->trans_rollback();
+
+            echo json_encode(array(
+                'status' => false,
+                'message' => 'Report not found.'
+            ));
+            return;
+        }
+
+        $reportData['updatedBy'] = $userId;
+        $reportData['updatedDtm'] = date('Y-m-d H:i:s');
+
+        $this->admin_model->updateHourlyProductionRecord(
+            $id,
+            $cnc_id,
+            $reportData
+        );
+
+        $report_id = $id;
+
+    } else {
+
+        $reportData['createdBy'] = $userId;
+        $reportData['status'] = 1;
+
+        $report_id = $this->admin_model
+            ->insertHourlyProductionRecord($reportData);
+
+    }
+
+    if ($report_id > 0) {
+
+        $this->admin_model->saveHourlyProductionRecordDetails(
+            $report_id,
+            $details
+        );
+
+    }
+
+    if ($this->db->trans_status() === FALSE || $report_id <= 0) {
+
+        $this->db->trans_rollback();
+
+        echo json_encode(array(
+            'status' => false,
+            'message' => 'Unable to save Hourly Production Record.'
+        ));
+
+        return;
+    }
+
+    $this->db->trans_commit();
+
+    echo json_encode(array(
+        'status' => true,
+        'message' => $id > 0
+            ? 'Report updated successfully.'
+            : 'Report saved successfully.',
+        'redirect' => base_url(
+            'hourlyProductionRecord/' . $cnc_id
+        )
+    ));
+}
+
+
+
+public function fetchHourlyProductionRecord()
+{
+    $cnc_id = (int)$this->input->post('cnc_id');
+    $search = trim($this->input->post('search', true));
+
+    if ($cnc_id <= 0) {
+        echo json_encode(array(
+            'status' => false,
+            'data' => array(),
+            'message' => 'Invalid CNC Job.'
+        ));
+        return;
+    }
+
+    $data = $this->admin_model->getHourlyProductionRecordList(
+        $cnc_id,
+        $search
+    );
+
+    echo json_encode(array(
+        'status' => true,
+        'data' => $data
+    ));
+}
+
+
+public function deleteHourlyProductionRecord()
+{
+    $id = (int)$this->input->post('id');
+    $cnc_id = (int)$this->input->post('cnc_id');
+
+    if ($id <= 0 || $cnc_id <= 0) {
+        echo json_encode(array(
+            'status' => 'error',
+            'message' => 'Invalid report details.'
+        ));
+        return;
+    }
+
+    $report = $this->admin_model->getHourlyProductionRecord(
+        $id,
+        $cnc_id
+    );
+
+    if (empty($report)) {
+        echo json_encode(array(
+            'status' => 'error',
+            'message' => 'Report not found.'
+        ));
+        return;
+    }
+
+    $this->db->trans_begin();
+
+    $this->admin_model->deleteHourlyProductionRecordDetails($id);
+
+    $this->admin_model->deleteHourlyProductionRecord($id, $cnc_id);
+
+    if ($this->db->trans_status() === FALSE) {
+
+        $this->db->trans_rollback();
+
+        echo json_encode(array(
+            'status' => 'error',
+            'message' => 'Report could not be deleted.'
+        ));
+
+        return;
+    }
+
+    $this->db->trans_commit();
+
+    echo json_encode(array(
+        'status' => 'success',
+        'message' => 'Hourly Production Record Deleted Permanently!'
+    ));
+}
+
+
+
+
+
 
 }
