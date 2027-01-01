@@ -37240,6 +37240,10 @@ public function deleteInprocessDimensionalReport()
         }
 
         $data['operatorList'] = $this->admin_model->getOperatorList();
+        $data['vendorPoData'] = $this->admin_model->getVendorPOByCNCJob($cnc_id);
+        $data['countMasterData'] = $this->admin_model->getCountMasterByFinId($data['cncData']['fin_id']);
+
+        
 
         $data['operationList'] = $this->admin_model->operationList(
             $data['cncData']['fin_id']

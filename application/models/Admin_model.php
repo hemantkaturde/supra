@@ -31234,6 +31234,56 @@ public function saveInprocessDimensionalReportDetails($report_id, $rows)
 
 
 
+public function getVendorPOByCNCJob($cnc_id)
+{
+    $this->db->select('
+        v.vendor_name,
+        vp.po_number AS po_no,
+        SUM(vpi.order_oty) AS order_qty
+    ');
+
+    $this->db->from('tbl_cnc_master AS cnc');
+
+    $this->db->join(
+        'tbl_vendor_po AS vp',
+        'vp.id = cnc.vendor_po_id',
+        'left'
+    );
+
+    $this->db->join(
+        'tbl_vendor AS v',
+        'v.ven_id = cnc.vendor_id',
+        'left'
+    );
+
+    $this->db->join(
+        'tbl_vendorpo_item AS vpi',
+        'vpi.vendor_po_id = vp.id
+         AND vpi.part_number_id = cnc.part_number_id',
+        'left'
+    );
+
+    $this->db->where('cnc.cnc_id', (int)$cnc_id);
+
+    $this->db->group_by(array(
+        'v.vendor_name',
+        'vp.po_number'
+    ));
+
+    return $this->db->get()->row_array();
+}
+
+
+public function getCountMasterByFinId($fin_id)
+{
+    return $this->db
+        ->where('fin_id', (int)$fin_id)
+        ->where('status', 1)
+        ->get('tbl_count_master')
+        ->row_array();
+}
+
+
 
 }
 

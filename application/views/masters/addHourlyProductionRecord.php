@@ -270,32 +270,40 @@ $details = $details ?? array();
 
 
                         <div class="col-md-3">
-
                             <div class="form-group">
 
-                                <label>Operation</label>
+                                <label>Setup</label>
 
-                                <select name="parameter_id"
-                                        id="parameter_id"
+                                <select name="count_setup"
+                                        id="count_setup"
                                         class="form-control">
 
-                                    <option value="">Select Operation</option>
+                                    <option value="">Select Setup</option>
 
-                                    <?php foreach (($operationList ?? array()) as $operation) { ?>
+                                    <?php
+                                    if (!empty($countMasterData)) {
 
-                                        <option value="<?= $operation['parameter_id'] ?>"
-                                            <?= ((int)($report['parameter_id'] ?? 0) == (int)$operation['parameter_id']) ? 'selected' : '' ?>>
+                                        for ($i = 1; $i <= 4; $i++) {
 
-                                            <?= html_escape($operation['setup_name']) ?>
+                                            $setupKey = 'setup_'.$i;
+                                            $setupValue = $countMasterData[$setupKey] ?? '';
 
+                                            if ($setupValue !== '' && $setupValue !== null) {
+                                    ?>
+
+                                        <option value="<?= html_escape($setupValue) ?>">
+                                            Setup <?= $i ?> (<?= html_escape($setupValue) ?>)
                                         </option>
 
-                                    <?php } ?>
+                                    <?php
+                                            }
+                                        }
+                                    }
+                                    ?>
 
                                 </select>
 
                             </div>
-
                         </div>
 
                     </div>
@@ -389,73 +397,63 @@ $details = $details ?? array();
 
                     <!-- ROW 3 -->
 
+                   
+                    <!-- ROW 3 : VENDOR PO INFORMATION -->
+
                     <div class="row">
 
-
                         <div class="col-md-3">
-
                             <div class="form-group">
-
                                 <label>Vendor Name</label>
 
                                 <input type="text"
-                                       name="vendor_name"
-                                       class="form-control"
-                                       value="<?= html_escape($report['vendor_name'] ?? '') ?>">
-
+                                    name="vendor_name"
+                                    id="vendor_name"
+                                    class="form-control"
+                                    readonly
+                                    value="<?= html_escape($report['vendor_name'] ?? ($vendorPoData['vendor_name'] ?? '')) ?>">
                             </div>
-
                         </div>
 
-
                         <div class="col-md-3">
-
                             <div class="form-group">
-
-                                <label>P.O. No.</label>
+                                <label>Vendor P.O. No.</label>
 
                                 <input type="text"
-                                       name="po_no"
-                                       class="form-control"
-                                       value="<?= html_escape($report['po_no'] ?? '') ?>">
-
+                                    name="po_no"
+                                    id="po_no"
+                                    class="form-control"
+                                    readonly
+                                    value="<?= html_escape($report['po_no'] ?? ($vendorPoData['po_no'] ?? '')) ?>">
                             </div>
-
                         </div>
 
-
                         <div class="col-md-3">
-
                             <div class="form-group">
-
                                 <label>Order Qty.</label>
 
-                                <input type="text"
-                                       name="order_qty"
-                                       class="form-control"
-                                       value="<?= html_escape($report['order_qty'] ?? '') ?>">
-
+                                <input type="number"
+                                    name="order_qty"
+                                    id="order_qty"
+                                    class="form-control"
+                                    readonly
+                                    value="<?= html_escape($report['order_qty'] ?? ($vendorPoData['order_qty'] ?? '')) ?>">
                             </div>
-
                         </div>
 
-
                         <div class="col-md-3">
-
                             <div class="form-group">
-
                                 <label>Document No.</label>
 
                                 <input type="text"
-                                       name="document_no"
-                                       class="form-control"
-                                       value="<?= html_escape($report['document_no'] ?? 'SQ/HPR/44 Rev.01-16/1/26') ?>">
-
+                                    name="document_no"
+                                    class="form-control"
+                                    value="<?= html_escape($report['document_no'] ?? 'SQ/HPR/44 Rev.01-16/1/26') ?>">
                             </div>
-
                         </div>
 
                     </div>
+
 
 
                     <!-- ROW 4 -->
@@ -771,19 +769,21 @@ $(document).ready(function () {
             ];
 
 
-            $.each(fields, function(i, field) {
+           $.each(fields, function(i, field) {
+
+                var fieldValue = d[field] || '';
+
+                // ONLY CYCLE TIME GETS SETUP VALUE
+                if (field === 'cycle_time') {
+                    fieldValue = $('#count_setup').val() || fieldValue;
+                }
 
                 var type = (
                     field === 'lot_no' ||
-                    field === 'cycle_time' ||
                     field === 'mc_down_time'
                 ) ? 'text' : 'number';
 
-
-                var step = type === 'number'
-                    ? 'step="any"'
-                    : '';
-
+                var step = type === 'number' ? 'step="any"' : '';
 
                 html += '<td>';
 
@@ -791,14 +791,14 @@ $(document).ready(function () {
 
                 html += ' name="details[' + sr + '][' + field + ']"';
 
-                html += ' class="form-control"';
+                html += ' class="form-control ' +
+                    (field === 'cycle_time' ? 'cycle-time-input' : '') + '"';
 
-                html += ' value="' + escapeHtml(d[field] || '') + '">';
+                html += ' value="' + escapeHtml(fieldValue) + '">';
 
                 html += '</td>';
 
             });
-
 
             html += '</tr>';
 
@@ -836,4 +836,14 @@ $(document).ready(function () {
 
 });
 
+$(document).on('change', '#count_setup', function() {
+
+    var setupValue = $(this).val();
+
+    $('#hourlyTableBody .cycle-time-input').val(setupValue);
+
+});
+
 </script>
+
+
