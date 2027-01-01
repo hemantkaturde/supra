@@ -37208,5 +37208,60 @@ public function deleteInprocessDimensionalReport()
     }
 
 
+    public function hourlyProductionRecord($cnc_id)
+    {
+        $data['cncData'] = $this->admin_model->getCNCJobDetails($cnc_id);
+
+        if (empty($data['cncData'])) {
+            show_404();
+            return;
+        }
+
+        $this->global['pageTitle'] = 'Hourly Production Record';
+
+        $this->loadViews(
+            'masters/hourlyProductionRecordList',
+            $this->global,
+            $data,
+            NULL
+        );
+    }
+
+
+    public function addHourlyProductionRecord($cnc_id)
+    {
+        $cnc_id = (int)$cnc_id;
+
+        $data['cncData'] = $this->admin_model->getCNCJobDetails($cnc_id);
+
+        if (empty($data['cncData'])) {
+            show_404();
+            return;
+        }
+
+        $data['operatorList'] = $this->admin_model->getOperatorList();
+
+        $data['operationList'] = $this->admin_model->operationList(
+            $data['cncData']['fin_id']
+        );
+
+        // Yahan apna existing Machine Master list function use karna.
+        // $data['machinmasterList'] = ...;
+
+        $data['report'] = array();
+        $data['details'] = array();
+        $data['isEdit'] = false;
+
+        $this->global['pageTitle'] = 'Add Hourly Production Record';
+
+        $this->loadViews(
+            'masters/addHourlyProductionRecord',
+            $this->global,
+            $data,
+            NULL
+        );
+    }
+
+
 
 }

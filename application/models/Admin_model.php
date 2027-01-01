@@ -30644,7 +30644,14 @@ public function getCNCData($params)
             <a href="'.ADMIN_PATH.'inprocessdaimensionalreport/'.$cnc_id.'" target="_blank"
                 title="Inprocess Daimensional Report">
                 <i style="font-size: x-large; cursor: pointer;" class="fa fa-plus-circle">I</i>
-                </a>
+                </a>&nbsp;&nbsp
+        ';
+
+         $row['action'] .= '
+            <a href="'.ADMIN_PATH.'hourlyProductionRecord/'.$cnc_id.'" target="_blank"
+                title="Hourly Production Record">
+                <i style="font-size: x-large; cursor: pointer;" class="fa fa-plus-circle">H</i>
+                </a>&nbsp;&nbsp
         ';
 
         $data[] = $row;
